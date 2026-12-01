@@ -1,0 +1,4011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rusi Adristi, S.Kom | Portofolio Technology &amp; Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0b3366;
+      --blue-brand: #185193;
+      --blue-mid: #2368b5;
+      --blue-soft: #e7f0fb;
+      --cream-box: #ece4d4;
+      --cream-soft: #f4efe4;
+      --paper-bg: #faf8f3;
+      --orange-upi: #e86c1a;
+      --gold-accent: #d4a134;
+      --ink: #222730;
+      --muted: #58606e;
+      --border: #ddd5c5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #efeae0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      scroll-behavior: smooth;
+    }
+
+    /* ================= TOP VIEWER BAR (NOT PRINTED) ================= */
+    .viewer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(11, 51, 102, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .viewer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .viewer-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .viewer-nav a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .viewer-nav a:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .nav-btn-portal {
+      background: rgba(232, 108, 26, 0.22);
+      border: 1px solid rgba(232, 108, 26, 0.5);
+      color: #fff !important;
+      font-weight: 700 !important;
+    }
+    .nav-btn-portal:hover {
+      background: var(--orange-upi) !important;
+      color: #fff !important;
+    }
+
+    .btn-print {
+      background: #fff;
+      color: var(--blue-deep);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-print:hover {
+      background: #edf3fb;
+      transform: translateY(-1px);
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2.5px 3.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-brand) 100%);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(11, 51, 102, 0.32);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+    }
+
+    /* ================= SLIDE DECK WRAPPER ================= */
+    .slides-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 26px 16px 52px;
+    }
+
+    /* Exact 16:9 Slide Container */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--paper-bg);
+      box-shadow: 0 18px 46px rgba(18, 32, 58, 0.14);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Organic textured paper look */
+    .slide-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(255,255,255,0.85) 0%, transparent 44%),
+        radial-gradient(circle at 86% 84%, rgba(223,213,195,0.42) 0%, transparent 48%),
+        linear-gradient(125deg, rgba(255,255,255,0.5) 0%, transparent 34%, rgba(214,205,188,0.22) 58%, transparent 82%);
+      z-index: 0;
+    }
+
+    .slide-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cpath d='M0 36 Q65 20 130 40 T260 32 M0 118 Q80 136 165 112 T260 124 M0 205 Q75 190 145 210 T260 198 M36 0 Q52 85 28 175 T42 260 M190 0 Q175 95 198 185 T182 260' fill='none' stroke='%23d4cab6' stroke-width='0.9' opacity='0.6'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 34px 52px 38px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-num {
+      position: absolute;
+      top: 24px;
+      right: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b7280;
+      letter-spacing: 0.05em;
+      z-index: 5;
+    }
+
+    .slide-footer-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 52px;
+      right: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #747a84;
+      border-top: 1px solid rgba(24, 81, 147, 0.11);
+      padding-top: 6px;
+      z-index: 4;
+    }
+
+    .ref-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .ref-header-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .ref-header-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(24, 81, 147, 0.45), rgba(24, 81, 147, 0.08));
+      margin-top: 6px;
+    }
+
+    .zoomable {
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+
+    .zoomable:hover {
+      transform: scale(1.015);
+    }
+
+    /* ================= COVER SLIDE ================= */
+    .slide-cover {
+      background: #145496;
+      color: #fff;
+    }
+
+    .cover-campus-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(100% - 46px);
+      object-fit: cover;
+      object-position: center bottom;
+      z-index: 1;
+      filter: saturate(1.06) contrast(1.03);
+    }
+
+    .cover-sky-overlay {
+      position: absolute;
+      inset: 0;
+      bottom: 46px;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(11, 51, 102, 0.42) 0%, rgba(20, 81, 148, 0.14) 45%, rgba(8, 25, 48, 0.06) 78%, rgba(8, 28, 56, 0.34) 100%);
+    }
+
+    .cover-left-wrap {
+      position: relative;
+      z-index: 4;
+      padding: 162px 0 0 64px;
+      max-width: 780px;
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #eef5ff;
+    }
+
+    .cover-title {
+      font-size: 94px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 5px 24px rgba(6, 20, 44, 0.38);
+      margin-bottom: 10px;
+    }
+
+    .cover-subtitle {
+      font-size: 38px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.96);
+      letter-spacing: -0.01em;
+      text-shadow: 0 3px 16px rgba(6, 20, 44, 0.48);
+    }
+
+    .cover-emblem-circle {
+      position: absolute;
+      left: 64px;
+      top: 42px;
+      width: auto;
+      height: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+    }
+
+    .cover-emblem-circle img {
+      width: 108px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(4, 15, 38, 0.55));
+    }
+
+    .cover-portrait-wrap {
+      position: absolute;
+      right: 48px;
+      bottom: 46px;
+      height: 615px;
+      width: auto;
+      z-index: 5;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .cover-portrait-wrap img {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 28px rgba(4, 15, 38, 0.45));
+    }
+
+    .cover-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46px;
+      background: #0c2f59;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ================= SLIDE 01: BERANDA / HERO BIO ================= */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.46fr 0.94fr;
+      gap: 34px;
+      margin: auto 0;
+      align-items: stretch;
+    }
+
+    .home-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding-bottom: 18px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      color: var(--blue-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .home-role-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .home-role-tag {
+      background: var(--blue-soft);
+      color: var(--blue-brand);
+      border: 1px solid #c7dcf5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+    }
+
+    .about-ref-header {
+      margin-bottom: 18px;
+    }
+
+    .about-ref-header h2 {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .about-ref-underline {
+      width: 68px;
+      height: 3.5px;
+      background: var(--blue-brand);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    .home-bio-panel {
+      background: rgba(236, 228, 212, 0.44);
+      border-radius: 4px;
+      padding: 16px 20px;
+    }
+
+    .home-bio-text p {
+      font-size: 14px;
+      line-height: 1.66;
+      color: #272c35;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .home-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-deck-primary {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-brand));
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      box-shadow: 0 5px 14px rgba(11, 51, 102, 0.22);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-deck-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(11, 51, 102, 0.3);
+    }
+
+    .btn-deck-secondary {
+      background: #fff;
+      color: var(--blue-deep);
+      border: 1.5px solid var(--blue-brand);
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-deck-secondary:hover {
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+    }
+
+    .home-profile-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-showcase-box {
+      width: 100%;
+      text-align: center;
+    }
+
+    .profile-showcase-img {
+      width: auto;
+      max-width: 100%;
+      height: 320px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid #d5ccb9;
+      box-shadow: 0 10px 26px rgba(24, 42, 74, 0.14);
+      background: #fff;
+      padding: 5px;
+      display: inline-block;
+      margin: 0 auto;
+    }
+
+    .ipk-uni-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 2px;
+      background: transparent;
+      border: none;
+    }
+
+    .ipk-uni-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ipk-uni-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1;
+    }
+
+    .ipk-uni-brand strong {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+
+    .ipk-uni-brand span {
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .ipk-metric {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ipk-metric small {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #464d59;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .ipk-metric .score {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+
+    .ipk-uni-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      flex-shrink: 0;
+      mix-blend-mode: multiply;
+    }
+
+    /* ================= SLIDE 02: SKILLS & TOOLS (MATCHING REF) ================= */
+    .skills-grid-ref {
+      display: grid;
+      grid-template-columns: 0.94fr 1.25fr 0.76fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .ref-col-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      margin-bottom: 7px;
+      letter-spacing: -0.015em;
+    }
+
+    .ref-bullet-list {
+      list-style: none;
+      margin-bottom: 12px;
+    }
+
+    .ref-bullet-list li {
+      font-size: 11.4px;
+      line-height: 1.36;
+      color: #2b303a;
+      padding-left: 13px;
+      position: relative;
+      margin-bottom: 2.5px;
+    }
+
+    .ref-bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .tool-cat {
+      margin-bottom: 14px;
+    }
+
+    .tool-cat-label {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #363c46;
+      margin-bottom: 7px;
+    }
+
+    .tool-icon-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 9px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dfd7c6;
+      border-radius: 9px;
+      padding: 5px 10px 5px 7px;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #252a34;
+      box-shadow: 0 2px 6px rgba(15, 30, 60, 0.04);
+    }
+
+    .tool-badge svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .skills-portrait-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    .skills-portrait-frame {
+      width: 100%;
+      height: 520px;
+      border-radius: 170px 170px 14px 14px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 14px 36px rgba(20, 42, 80, 0.16);
+      position: relative;
+      background: #474139;
+    }
+
+    .skills-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    .skills-portrait-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(11, 51, 102, 0.9);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+      border: 1px solid #d5e4f7;
+    }
+
+    /* ================= EXPERIENCE SLIDES (03 - 06) ================= */
+    .org-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .org-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .org-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(15, 35, 70, 0.14);
+    }
+
+    .org-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .org-head-text h2 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .org-head-text p {
+      font-size: 13px;
+      font-weight: 700;
+      color: #3b4250;
+      margin-top: 3px;
+    }
+
+    .exp-date-pill {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      color: var(--blue-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.92fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .info-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .exp-summary-box {
+      background: var(--cream-box);
+      border-left: 4px solid var(--orange-upi);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #2d3440;
+      margin-bottom: 12px;
+    }
+
+    .clean-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .clean-bullets li {
+      font-size: 12px;
+      line-height: 1.44;
+      color: #2b313c;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .clean-bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--blue-brand);
+      font-weight: 800;
+    }
+
+    .clean-bullets.compact li {
+      font-size: 11.3px;
+      line-height: 1.38;
+    }
+
+    .clean-bullets.compact {
+      gap: 4.5px;
+    }
+
+    .exp-gallery-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .exp-photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 5px 14px rgba(18, 36, 68, 0.07);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .exp-photo-card.wide {
+      grid-column: span 2;
+    }
+
+    .exp-photo-card img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .exp-photo-card .cap {
+      font-size: 10px;
+      font-weight: 700;
+      color: #464e5a;
+      text-align: center;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Slide 03 BNSP & Pelatihan Web Ref Layout */
+    .slide03-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 0.86fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .evidence-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .cert-pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .evidence-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      box-shadow: 0 6px 18px rgba(20, 40, 72, 0.07);
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .evidence-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-brand);
+    }
+
+    .evidence-card img {
+      width: 100%;
+      display: block;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #fcfbf8;
+    }
+
+    .evidence-cap {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #3d4450;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .activity-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .activity-trio .evidence-card img {
+      height: 132px;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .bnsp-highlight-box {
+      background: var(--cream-box);
+      border-left: 5px solid var(--orange-upi);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .bnsp-highlight-box .tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--orange-upi);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .bnsp-highlight-box h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .bnsp-highlight-box p {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: #464e5b;
+    }
+
+    /* Slide 04 Magang Setda Sumbar Ref Layout */
+    .magang-layout {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 22px;
+      height: 540px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .magang-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .magang-photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 5px 16px rgba(18, 36, 68, 0.07);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .magang-photo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-brand);
+    }
+
+    .magang-photo-card img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .magang-photo-card .cap {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #464e5a;
+      text-align: center;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Slide 05 KPU Sirekap Ref Layout */
+    .kpu-photos-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .kpu-photo-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px;
+      box-shadow: 0 6px 18px rgba(18, 36, 68, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .kpu-photo-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-brand);
+    }
+
+    .kpu-photo-box img {
+      width: 100%;
+      height: 256px;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .kpu-photo-box .cap {
+      font-size: 11px;
+      font-weight: 700;
+      color: #3f4654;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .kpu-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .kpu-kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .kpu-kpi {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .kpu-kpi strong {
+      font-size: 28px;
+      font-weight: 800;
+      color: #9b1c1c;
+    }
+
+    .kpu-kpi span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3a404b;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    /* Slide 06 Desain Grafis & Prakerja Ref Layout */
+    .design-layout {
+      display: grid;
+      grid-template-columns: 0.96fr 1.24fr;
+      gap: 24px;
+      height: 540px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .design-showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .design-artboard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 7px 20px rgba(18, 36, 68, 0.08);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .design-artboard:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-brand);
+    }
+
+    .design-artboard.tall {
+      grid-row: span 2;
+    }
+
+    .design-artboard img {
+      width: 100%;
+      flex: 1;
+      object-fit: contain;
+      background: #fbfaf7;
+      border-radius: 7px;
+      display: block;
+      min-height: 0;
+    }
+
+    .design-artboard.logo-fit img {
+      object-fit: contain;
+      background: #fbfbfc;
+      padding: 6px;
+    }
+
+    .design-artboard .cap {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #464d59;
+      text-align: center;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ================= PROJECTS SLIDES (07 - 08) ================= */
+    .skripsi-banner {
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 18px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #222730;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skripsi-banner strong {
+      color: var(--blue-deep);
+    }
+
+    .skripsi-badge {
+      background: var(--blue-brand);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .web-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 0 0 auto;
+      margin: auto 0;
+      min-height: 0;
+    }
+
+    .web-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(20, 38, 70, 0.07);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .web-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(11, 51, 102, 0.14);
+      border-color: var(--blue-brand);
+    }
+
+    .laptop-mockup {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .laptop-screen {
+      background: #171c26;
+      border-radius: 10px 10px 0 0;
+      padding: 6px 6px 5px;
+      border: 1.5px solid #303846;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .laptop-cam {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4b5563;
+      margin: 0 auto 4px;
+    }
+
+    .laptop-screen img {
+      width: 100%;
+      height: 158px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 4px;
+      display: block;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .laptop-base {
+      height: 8px;
+      background: linear-gradient(180deg, #cfd5df 0%, #9ca3af 100%);
+      border-radius: 0 0 8px 8px;
+      margin: 0 -6px;
+      position: relative;
+    }
+
+    .laptop-base::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 3px;
+      background: #6b7280;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .project-hint-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 51, 102, 0.88);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3.5px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      opacity: 0.94;
+    }
+
+    .web-card-date {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--orange-upi);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .web-card h3 {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      line-height: 1.25;
+      margin: 2px 0 3px;
+    }
+
+    .web-card .client {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .web-card-desc {
+      font-size: 11.6px;
+      line-height: 1.52;
+      color: #363d49;
+      margin-bottom: 12px;
+    }
+
+    .web-card .pill-row {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* ================= CERTIFICATES SLIDE (09: REF GALLERY + ALL 10 CERTS) ================= */
+    .cert-gallery-layout {
+      display: grid;
+      grid-template-columns: 1.92fr 0.56fr;
+      gap: 16px;
+      height: 556px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cert-10-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 9px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .cert-thumb-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 7px;
+      box-shadow: 0 5px 14px rgba(18, 36, 68, 0.06);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .cert-thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-brand);
+    }
+
+    .cert-thumb-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      text-align: center;
+      margin-bottom: 4px;
+      line-height: 1.18;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-thumb-card img {
+      width: 100%;
+      flex: 1;
+      object-fit: contain;
+      background: #fcfbf8;
+      padding: 3px;
+      border-radius: 5px;
+      border: 1px solid #ece6da;
+      display: block;
+      min-height: 0;
+    }
+
+    .cert-thumb-sub {
+      font-size: 8.6px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.22;
+      flex-shrink: 0;
+    }
+
+    .btn-cert-pdf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 3px 6px;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      border: 1px solid #c3daf5;
+      border-radius: 5px;
+      font-size: 9.2px;
+      font-weight: 800;
+      text-decoration: none;
+      width: 100%;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .btn-cert-pdf:hover {
+      background: var(--blue-brand);
+      color: #fff;
+    }
+
+    .cert-side-portrait {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--cream-box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .cert-side-portrait img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 10px;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(15, 32, 64, 0.14);
+      cursor: pointer;
+    }
+
+    .cert-side-summary {
+      text-align: center;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .cert-side-summary strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--blue-brand);
+    }
+
+    .cert-side-summary span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #464e5a;
+      line-height: 1.35;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* ================= CLOSING & CONTACT SLIDE (10) ================= */
+    .slide-closing {
+      background: linear-gradient(135deg, #0b3366 0%, #175093 58%, #2167b8 100%);
+      color: #fff;
+    }
+
+    .closing-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.11;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);
+      background-size: 42px 42px;
+      z-index: 1;
+    }
+
+    .closing-grid {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 48px 56px;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .closing-h2 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .closing-desc {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: rgba(235, 243, 255, 0.92);
+      margin-bottom: 22px;
+      max-width: 650px;
+    }
+
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .role-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .contact-tile {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(5, 18, 42, 0.22);
+      transition: transform 0.15s;
+    }
+
+    .contact-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      color: var(--blue-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .contact-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-val {
+      font-size: 11.4px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      white-space: nowrap;
+    }
+
+    .closing-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .closing-arch {
+      width: 300px;
+      height: 430px;
+      border-radius: 165px 165px 16px 16px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 22px 48px rgba(4, 15, 36, 0.42);
+      margin-bottom: 14px;
+      background: #474139;
+    }
+
+    .closing-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+    }
+
+    .closing-sign {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .closing-sign small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ================= INTERACTIVE MODALS ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(11, 25, 48, 0.78);
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 20px auto;
+      border-radius: 16px;
+      max-width: 1040px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.08);
+      color: #1e293b;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: background 0.15s;
+    }
+
+    .close-modal:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #dc2626;
+    }
+
+    /* CV Modal */
+    .cv-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--blue-deep);
+      color: #fff;
+      gap: 12px;
+    }
+
+    .cv-modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cv-action {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-cv-action:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .cv-close-btn {
+      position: static;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .cv-frame-wrapper {
+      height: 78vh;
+      background: #f1f5f9;
+    }
+
+    .cv-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Project Detail Modal */
+    .project-modal-body {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      padding: 26px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .carousel-slides {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      transition: transform 0.35s ease;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--blue-deep);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .carousel-dots .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+    }
+
+    .carousel-dots .dot.active {
+      background: #fff;
+      width: 18px;
+      border-radius: 999px;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    .carousel-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+    }
+
+    .carousel-thumb {
+      width: 68px;
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: all 0.16s;
+    }
+
+    .carousel-thumb.active,
+    .carousel-thumb:hover {
+      border-color: var(--blue-brand);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .carousel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-modal-info h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .project-modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .project-modal-tags span {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+    }
+
+    .project-modal-desc {
+      font-size: 12.6px;
+      line-height: 1.62;
+      color: #334155;
+    }
+
+    .project-modal-desc ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .project-modal-features-left h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--blue-brand);
+      margin-bottom: 6px;
+    }
+
+    .project-modal-features-left ul {
+      padding-left: 18px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    /* Image Lightbox Modal */
+    #imageModal {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #imageModal img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+
+    #imageModal .close-modal {
+      background: #fff;
+      color: var(--blue-deep);
+    }
+
+    /* ================= RESPONSIVE ENHANCEMENTS FOR TABLET & MOBILE ================= */
+    @media screen and (max-width: 1300px) {
+      .slides-wrapper {
+        padding: 20px 12px 40px;
+      }
+      .slide {
+        width: 100%;
+        max-width: 1280px;
+        height: auto;
+        min-height: 720px;
+      }
+    }
+
+    @media screen and (max-width: 992px) {
+      .slide {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+      }
+      .slide-inner {
+        padding: 28px 22px 32px;
+        height: auto;
+      }
+      .slide-cover {
+        min-height: 560px;
+      }
+      .cover-portrait-wrap {
+        width: auto;
+        height: 420px;
+        right: 12px;
+        bottom: 46px;
+      }
+      .cover-emblem-circle {
+        left: 22px;
+        top: 22px;
+        bottom: auto;
+        width: auto;
+        height: auto;
+      }
+      .cover-emblem-circle img {
+        width: 82px;
+        height: auto;
+      }
+      .cover-title {
+        font-size: 60px;
+      }
+      .cover-subtitle {
+        font-size: 26px;
+      }
+      .home-grid, .skills-grid-ref, .slide03-grid, .magang-layout, .design-layout, .cert-gallery-layout, .exp-layout, .closing-grid, .project-modal-body {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+        gap: 18px;
+        height: auto !important;
+      }
+      .cert-thumb-card img {
+        height: 150px;
+        flex: none;
+      }
+      .cert-side-portrait {
+        height: 360px !important;
+      }
+      .magang-photo-card img {
+        height: 220px;
+        flex: none;
+      }
+      .skills-portrait-col, .skills-portrait-frame {
+        height: 380px;
+      }
+      .web-trio, .kpu-photos-row, .kpu-bottom-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .cert-10-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: auto !important;
+        height: auto !important;
+      }
+      .closing-arch {
+        width: 240px;
+        height: 340px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      .viewer-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .viewer-brand {
+        justify-content: space-between;
+      }
+      .viewer-nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 4px 0;
+        white-space: nowrap;
+      }
+      .cover-portrait-wrap {
+        display: none;
+      }
+      .cover-emblem-circle {
+        position: static;
+        margin-top: 0;
+        margin-bottom: 14px;
+        width: auto;
+        height: auto;
+      }
+      .cover-left-wrap {
+        padding: 24px 14px 18px;
+      }
+      .cover-title {
+        font-size: 42px;
+      }
+      .cover-subtitle {
+        font-size: 20px;
+      }
+      .cover-bottom-bar {
+        font-size: 9px;
+        padding: 6px 12px;
+        flex-wrap: wrap;
+        height: auto;
+        line-height: 1.4;
+      }
+      .exp-gallery-stack, .cert-pair-row, .activity-trio, .magang-gallery, .design-showcase-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .design-artboard.tall {
+        grid-row: span 1;
+      }
+      .exp-photo-card.wide {
+        grid-column: span 1;
+      }
+      .cert-10-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .slide-footer-tag {
+        position: static;
+        margin-top: 18px;
+        padding: 8px 0 0;
+      }
+    }
+
+    /* ================= PRINT / PDF EXPORT ================= */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .viewer-bar, .modal {
+        display: none !important;
+      }
+
+      .slides-wrapper {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .slide {
+        width: 1280px !important;
+        height: 720px !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Viewer Toolbar (Top Navigasi & Print Tools) -->
+  <header class="viewer-bar">
+    <div class="viewer-brand">
+      <a href="index.html" class="nav-btn-portal" style="text-decoration:none; padding:4px 10px; border-radius:6px; font-size:11.5px; display:inline-flex; align-items:center; gap:5px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Pilihan Portofolio
+      </a>
+      <span>Rusi Adristi •</span>
+    </div>
+    <nav class="viewer-nav">
+      <a href="#home" data-i18n="nav_home">Beranda</a>
+      <a href="#skills" data-i18n="nav_skills">Keahlian</a>
+      <a href="#experience" data-i18n="nav_exp">Pengalaman</a>
+      <a href="#projects" data-i18n="nav_proj">Proyek</a>
+      <a href="#certificates" data-i18n="nav_cert">Sertifikat</a>
+    </nav>
+    <div class="viewer-actions">
+      <div class="lang-switcher" aria-label="Language Switcher">
+        <button id="btn-id" class="lang-btn active" onclick="setLanguage('id')">ID</button>
+        <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </div>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="btn_print">Simpan / Print PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="slides-wrapper">
+
+    <!-- ==================== COVER SLIDE ==================== -->
+    <section id="cover" class="slide slide-cover">
+      <img class="cover-campus-bg" src="assets/campus-cover-hd.jpg" alt="Gedung Kampus UPI YPTK Padang" />
+      <div class="cover-sky-overlay"></div>
+
+      <div class="cover-left-wrap">
+        <h1 class="cover-title">Portofolio</h1>
+        <div class="cover-subtitle">Rusi Adristi, S.Kom.</div>
+      </div>
+
+      <div class="cover-emblem-circle">
+        <img src="assets/logo-upi-yptk-cover.png" alt="Logo Universitas Putra Indonesia YPTK Padang" />
+      </div>
+
+      <div class="cover-portrait-wrap">
+        <img class="zoomable" onclick="openImageModal('assets/wisuda-cover-hd.jpg')" src="assets/wisuda-cutout.png" alt="Rusi Adristi, S.Kom - Wisuda UPI YPTK Padang" />
+      </div>
+
+      <div class="cover-bottom-bar">
+        <span>WEB DEVELOPMENT</span>
+        <span>IT BUSINESS ANALYSIS</span>
+        <span>SYSTEM ANALYSIS</span>
+        <span>UI/UX &amp; MOBILE DEVELOPMENT</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 01: BERANDA / HERO BIO ==================== -->
+    <section id="home" class="slide slide-paper">
+      <div class="slide-num">01</div>
+      <div class="slide-inner">
+        <div class="ref-header" style="margin-bottom:20px;">
+          <h2 class="ref-header-title" style="font-size:38px;">Halo! Saya Rusi Adristi</h2>
+          <div class="ref-header-line"></div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-left-col">
+            <div class="home-bio-text">
+              <p>
+                Fresh Graduate S1 Sistem Informasi dengan fokus pada <strong>Web Development</strong>, <strong>IT Business Analysis</strong>, <strong>System Analysis</strong>, dan <strong>UI/UX Design</strong>. Menguasai berbagai bahasa pemrograman, framework, database, serta tools pengembangan web dan mobile, termasuk <strong>PHP, JavaScript, Python, Dart, HTML, CSS, Laravel, Next.js, React Native, Flutter, Bootstrap, MySQL, dan Firebase</strong>.
+              </p>
+              <p>
+                Memahami <strong>BPMN/UML</strong>, perancangan basis data, CRUD, REST API, visualisasi data, version control, serta pengembangan sistem berbasis web dan mobile. Memiliki pengalaman pelatihan kerja Web Programmer di <strong>CV Mediatama Web Indonesia</strong>, meliputi implementasi UI, pemrograman terstruktur, pengelolaan struktur data, konfigurasi lingkungan pengembangan, dokumentasi kode, dan debugging.
+              </p>
+              <p>
+                Didukung pengalaman dalam pengelolaan administrasi, penyusunan dokumen dan laporan di <strong>Biro Administrasi Pembangunan Pemprov Sumbar</strong>, pengolahan dan rekapitulasi data digital melalui <strong>Sirekap KPU</strong>, serta pelatihan Desain Komunikasi Visual melalui <strong>Program Kartu Prakerja</strong> sebagai kompetensi pendukung dalam perancangan antarmuka dan pengembangan solusi digital.
+              </p>
+            </div>
+
+            <div class="home-actions">
+              <button onclick="openCVModal('pdf/CV%20Rusi%20Adristi-IT.pdf')" class="btn-deck-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Lihat CV
+              </button>
+              <a href="#projects" class="btn-deck-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                Lihat Proyek
+              </a>
+            </div>
+          </div>
+
+          <div class="home-profile-col">
+            <div class="profile-showcase-box">
+              <img class="profile-showcase-img zoomable" onclick="openImageModal('assets/foto-profil.jpg')" src="assets/foto-profil.jpg" alt="Foto Profil Rusi Adristi" />
+            </div>
+
+            <div class="ipk-uni-strip">
+              <div class="ipk-uni-left">
+                <div class="ipk-uni-brand">
+                  <strong>UPI YPTK</strong>
+                  <span>Padang</span>
+                </div>
+                <div class="ipk-metric">
+                  <small>Indeks<br/>Prestasi<br/>Kumulatif</small>
+                  <div class="score">3,48</div>
+                </div>
+              </div>
+              <img class="ipk-uni-logo" src="assets/logo-upi-yptk.png" alt="Logo UPI YPTK" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: SKILLS & TECHNICAL TOOLS ==================== -->
+    <section id="skills" class="slide slide-paper">
+      <div class="slide-num">02</div>
+      <div class="slide-inner">
+        <div class="skills-grid-ref">
+          <!-- Column 1: Soft Skills & Hard Skills (Concise) -->
+          <div>
+            <h2 class="ref-col-title">Soft Skills</h2>
+            <ul class="ref-bullet-list">
+              <li>Komunikasi (Lisan &amp; Tulisan)</li>
+              <li>Kerja Sama Tim</li>
+              <li>Manajemen Waktu</li>
+              <li>Pemecahan Masalah</li>
+              <li>Ketelitian terhadap Detail</li>
+              <li>Kemampuan Adaptasi</li>
+              <li>Tanggung Jawab</li>
+              <li>Manajemen Prioritas Kerja</li>
+              <li>Pembelajaran Berkelanjutan</li>
+            </ul>
+
+            <h2 class="ref-col-title" style="margin-top:4px;">Hard Skills</h2>
+            <ul class="ref-bullet-list" style="margin-bottom:0;">
+              <li>Pengembangan Web</li>
+              <li>Pengembangan Aplikasi Mobile</li>
+              <li>UI/UX Design</li>
+              <li>REST API</li>
+              <li>Responsive Web Design</li>
+              <li>Application Testing</li>
+              <li>Database Management &amp; Design</li>
+              <li>Analisis Sistem Informasi</li>
+              <li>Requirements Analysis</li>
+              <li>Business Process Analysis</li>
+              <li>Transformasi Digital</li>
+              <li>Pengolahan Data &amp; Laporan</li>
+              <li>Administrasi Data &amp; Operasional</li>
+              <li>Manajemen Dokumen &amp; Arsip</li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Technical Skills & Tools -->
+          <div>
+            <h2 class="ref-col-title">Technical Skills &amp; Tools</h2>
+
+            <div class="tool-cat">
+              <div class="tool-cat-label">Programming &amp; Frameworks</div>
+              <div class="tool-icon-grid">
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#777BB4"/><text x="12" y="15.5" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">PHP</text></svg>
+                  PHP
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#F7DF1E"/><text x="14" y="17.5" font-size="11" font-weight="800" fill="#111" text-anchor="middle" font-family="sans-serif">JS</text></svg>
+                  JavaScript
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#3776AB"/><circle cx="9.5" cy="8.5" r="2" fill="#FFD43B"/><circle cx="14.5" cy="15.5" r="2" fill="#fff"/><path d="M7 12h10" stroke="#FFD43B" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  Python
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#FF2D20"/><path d="M6 7l4 2v7l-4-2V7zm4 9l8-4V6l-4 2v6l-4 2z" fill="#fff"/></svg>
+                  Laravel
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#111827"/><path d="M8.5 16V8l8 10M15.5 8v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+                  Next.js
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#02569B"/><path d="M13 4L6 11l2.2 2.2L17 4.4 13 4zm0 7l-3.8 3.8L13 19h4.2l-3.6-3.6L17.2 11H13z" fill="#47C5FB"/></svg>
+                  Flutter &amp; Dart
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#087EA4"/><ellipse cx="12" cy="12" rx="8" ry="3.4" stroke="#fff" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="12" rx="8" ry="3.4" transform="rotate(60 12 12)" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg>
+                  React Native
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#E34F26"/><text x="12" y="16" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">HTML</text></svg>
+                  HTML5 &amp; CSS3
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#7952B3"/><text x="12" y="16.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">B</text></svg>
+                  Bootstrap
+                </span>
+              </div>
+            </div>
+
+            <div class="tool-cat">
+              <div class="tool-cat-label">Database, API &amp; Data Visualization</div>
+              <div class="tool-icon-grid">
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#00618A"/><ellipse cx="12" cy="7.5" rx="6" ry="2.2" fill="#fff"/><path d="M6 12c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2M6 16.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+                  MySQL
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#FFF3E0"/><path d="M6.5 17.5L8.2 6.5l3.6 6.2L15.5 8l2 9.5L12 20.5z" fill="#F57C00"/></svg>
+                  Firebase
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#FF6C37"/><text x="12" y="15.5" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">API</text></svg>
+                  REST API &amp; Postman
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1D6F42"/><rect x="6" y="6" width="12" height="12" rx="1.5" fill="#fff" opacity="0.2"/><text x="12" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">X</text></svg>
+                  MS Excel
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0F9D58"/><rect x="6" y="7" width="12" height="10" rx="1" stroke="#fff" stroke-width="1.5" fill="none"/><line x1="6" y1="11" x2="18" y2="11" stroke="#fff" stroke-width="1.3"/><line x1="11" y1="7" x2="11" y2="17" stroke="#fff" stroke-width="1.3"/></svg>
+                  Google Sheets
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#FF6384"/><rect x="6" y="12" width="3" height="6" fill="#fff"/><rect x="10.5" y="8" width="3" height="10" fill="#fff"/><rect x="15" y="6" width="3" height="12" fill="#fff"/></svg>
+                  Chart.js
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#2563EB"/><path d="M6 8h12M6 12h12M6 16h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  DataTables
+                </span>
+              </div>
+            </div>
+
+            <div class="tool-cat" style="margin-bottom:0;">
+              <div class="tool-cat-label">Design, System Modeling &amp; Office Productivity</div>
+              <div class="tool-icon-grid">
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#1E1E1E"/><circle cx="9.5" cy="7.5" r="2.3" fill="#F24E1E"/><circle cx="14.5" cy="7.5" r="2.3" fill="#FF7262"/><circle cx="9.5" cy="12" r="2.3" fill="#A259FF"/><circle cx="14.5" cy="12" r="2.3" fill="#1ABCFE"/><circle cx="9.5" cy="16.5" r="2.3" fill="#0ACF83"/></svg>
+                  Figma
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00C4CC"/><text x="12" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">C</text></svg>
+                  Canva
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#F08705"/><rect x="9" y="5" width="6" height="4" rx="1" fill="#fff"/><rect x="5" y="14" width="6" height="4" rx="1" fill="#fff"/><rect x="13" y="14" width="6" height="4" rx="1" fill="#fff"/><path d="M12 9v2.5M8 14v-2.5h8V14" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+                  Draw.io (BPMN/UML)
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#181717"/><path d="M9 17c-3 .9-3-1.5-4-1.8M14 19v-2.6c0-.8-.2-1.4-.6-1.7 2.2-.2 4.5-1.1 4.5-4.8 0-1-.4-1.9-1-2.6.1-.3.4-1.3-.1-2.6 0 0-.8-.3-2.7 1a9 9 0 0 0-5 0c-1.9-1.3-2.7-1-2.7-1-.5 1.3-.2 2.3-.1 2.6-.6.7-1 1.6-1 2.6 0 3.7 2.3 4.6 4.5 4.8-.3.3-.5.8-.5 1.5V19" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+                  Git &amp; GitHub
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#007ACC"/><path d="M16.5 5v14l-9-5.5 9-8.5zM7.5 9.5L4.5 12l3 2.5V9.5z" fill="#fff"/></svg>
+                  VS Code
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#2B579A"/><text x="12" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">W</text></svg>
+                  MS Word
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#D24726"/><text x="12" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">P</text></svg>
+                  PowerPoint
+                </span>
+                <span class="tool-badge">
+                  <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#EFF6FF"/><path d="M9 5h6l5 9-3 5H7l-3-5z" fill="#4285F4"/></svg>
+                  Google Drive
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Graduation Portrait -->
+          <div class="skills-portrait-col">
+            <div class="skills-portrait-frame">
+              <img class="zoomable" onclick="openImageModal('assets/wisuda-portrait.jpg')" src="assets/wisuda-portrait.jpg" alt="Rusi Adristi, S.Kom" />
+              <div class="skills-portrait-pill">
+                Rusi Adristi, S.Kom<br/>
+                <span style="font-weight:500; opacity:0.9;">S1 Sistem Informasi · UPI YPTK Padang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: PENGALAMAN KERJA 1 — MEDIATAMA WEB ==================== -->
+    <section id="experience" class="slide slide-paper">
+      <div class="slide-num">03</div>
+      <div class="slide-inner">
+        <div class="org-banner-head">
+          <div class="org-banner-left">
+            <div class="org-emblem"><img src="assets/logo-mediatama.png" alt="Logo CV. Mediatama Web Indonesia" /></div>
+            <div class="org-head-text">
+              <h2>Pelatihan Kerja Web Programmer – CV. Mediatama Web Indonesia, Padang</h2>
+              <p>Pelatihan Junior Web Programmer &bull; Sertifikasi BNSP</p>
+            </div>
+          </div>
+          <span class="exp-date-pill">Agu 2026 - Sep 2026</span>
+        </div>
+
+        <div class="slide03-grid">
+          <!-- Left: Real Certificates & Training Gallery (All Clickable) -->
+          <div class="evidence-stack">
+            <div class="cert-pair-row">
+              <div class="evidence-card" onclick="openImageModal('assets/sertifikat-bnsp-1.jpg')">
+                <img class="zoomable" src="assets/sertifikat-bnsp-1.jpg" alt="Sertifikat Kompetensi BNSP Pemrogram Web Pratama" style="height:256px; object-fit:contain; background:#fcfbf8;" />
+                <div class="evidence-cap">Sertifikat Kompetensi BNSP (Pemrogram Web Pratama)</div>
+              </div>
+              <div class="evidence-card" onclick="openImageModal('assets/sertifikat-web.jpg')">
+                <img class="zoomable" src="assets/sertifikat-web.jpg" alt="Sertifikat Pelatihan Kerja Mediatama Web Indonesia" style="height:256px; object-fit:contain; background:#fcfbf8;" />
+                <div class="evidence-cap">Sertifikat Pelatihan Kerja · LPK Mediatama Web</div>
+              </div>
+            </div>
+
+            <div class="activity-trio">
+              <div class="evidence-card" onclick="openImageModal('assets/pelatihan-web-1.jpg')">
+                <img class="zoomable" src="assets/pelatihan-web-1.jpg" alt="Diskusi & Rekayasa Kode Program" />
+                <div class="evidence-cap">Diskusi &amp; Rekayasa Kode Program</div>
+              </div>
+              <div class="evidence-card" onclick="openImageModal('assets/pelatihan-web-2.jpg')">
+                <img class="zoomable" src="assets/pelatihan-web-2.jpg" alt="Foto Bersama Peserta & Instruktur Pelatihan" style="object-position: center 40%;" />
+                <div class="evidence-cap">Peserta &amp; Instruktur Pelatihan</div>
+              </div>
+              <div class="evidence-card" onclick="openImageModal('assets/pelatihan-web-3.jpg')">
+                <img class="zoomable" src="assets/pelatihan-web-3.jpg" alt="Praktik Laboratorium Komputer" />
+                <div class="evidence-cap">Praktik Laboratorium Komputer</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Competency & Details (Words Preserved, Zero Duplicate) -->
+          <div class="info-panel" style="justify-content:center; padding: 20px 24px;">
+            <ul class="clean-bullets" style="gap: 11px;">
+              <li>Mempelajari dan menerapkan <strong>struktur data</strong> dalam penyusunan logika serta pengolahan data pada program.</li>
+              <li>Mengimplementasikan <strong>user interface (UI)</strong> sesuai dengan kebutuhan dan rancangan antarmuka pengguna.</li>
+              <li>Melakukan instalasi dan konfigurasi <em>software tools</em> yang digunakan dalam pengembangan program.</li>
+              <li>Menulis kode program dengan menerapkan <em>coding guidelines</em>, standar penulisan kode, dan <em>best practices</em>.</li>
+              <li>Mengimplementasikan pemrograman terstruktur untuk menghasilkan kode yang sistematis.</li>
+              <li>Memanfaatkan library atau komponen yang telah tersedia untuk mendukung pengembangan aplikasi.</li>
+              <li>Menyusun dokumentasi kode program untuk memudahkan pemahaman dan pemeliharaan kode.</li>
+              <li>Melakukan <strong>debugging</strong> untuk mengidentifikasi, menganalisis, dan memperbaiki kesalahan pada kode program.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: PENGALAMAN KERJA 2 — SETDA SUMBAR ==================== -->
+    <section id="experience-2" class="slide slide-paper">
+      <div class="slide-num">04</div>
+      <div class="slide-inner">
+        <div class="org-banner-head">
+          <div class="org-banner-left">
+            <div class="org-emblem"><img src="assets/logo-sumbar.png" alt="Logo Pemerintah Provinsi Sumatera Barat" /></div>
+            <div class="org-head-text">
+              <h2>Kantor Setda Prov. Sumatera Barat – Biro Administrasi Pembangunan, Padang</h2>
+              <p>Magang</p>
+            </div>
+          </div>
+          <span class="exp-date-pill">Apr 2025 - Mei 2025</span>
+        </div>
+
+        <div class="magang-layout">
+          <!-- Left: 2x2 Internship Photo & Certificate Collage (All Clickable) -->
+          <div class="magang-gallery">
+            <div class="magang-photo-card" onclick="openImageModal('assets/sertifikat-magang.jpg')">
+              <img class="zoomable" src="assets/sertifikat-magang.jpg" alt="Sertifikat Kelulusan Magang Setda Prov. Sumbar" style="object-fit: contain; background:#fcfbf8;" />
+              <div class="cap">Sertifikat Kelulusan Magang Resmi</div>
+            </div>
+            <div class="magang-photo-card" onclick="openImageModal('assets/magang-3.png')">
+              <img class="zoomable" src="assets/magang-3.png" alt="Dokumentasi operasional pengolahan data di meja kerja kantor" style="object-position: center 22%;" />
+              <div class="cap">Operasional Pengolahan Data Kantor</div>
+            </div>
+            <div class="magang-photo-card" onclick="openImageModal('assets/magang-1.png')">
+              <img class="zoomable" src="assets/magang-1.png" alt="Dokumentasi bersama pimpinan & rekan magang Biro Administrasi Pembangunan" style="object-position: center 45%;" />
+              <div class="cap">Dokumentasi Bersama Pimpinan &amp; Rekan Magang</div>
+            </div>
+            <div class="magang-photo-card" onclick="openImageModal('assets/magang-2.png')">
+              <img class="zoomable" src="assets/magang-2.png" alt="Penyerahan plakat kenang-kenangan magang" style="object-position: center 25%;" />
+              <div class="cap">Penyerahan Plakat Kenang-Kenangan</div>
+            </div>
+          </div>
+
+          <!-- Right: Key Responsibilities & Impact (Words Preserved, Zero Duplicate) -->
+          <div class="info-panel" style="justify-content:center; padding: 24px 26px;">
+            <ul class="clean-bullets" style="gap: 16px;">
+              <li>Mengelola, mengklasifikasikan, memverifikasi, dan mengarsipkan <strong>150+ dokumen administrasi</strong> menggunakan Microsoft Excel dan Word untuk mendukung keteraturan data dan dokumen.</li>
+              <li>Mendukung penyusunan laporan melalui pengumpulan, pengolahan, dan rekapitulasi data administrasi menggunakan Microsoft Office.</li>
+              <li>Berkolaborasi dalam kegiatan operasional biro, termasuk dokumentasi kegiatan dan pengelolaan data pendukung.</li>
+              <li>Memastikan kelengkapan dokumen melalui validasi data sebelum proses pengarsipan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: PENGALAMAN KERJA 3 — KPU PADANG ==================== -->
+    <section id="experience-3" class="slide slide-paper">
+      <div class="slide-num">05</div>
+      <div class="slide-inner">
+        <div class="org-banner-head">
+          <div class="org-banner-left">
+            <div class="org-emblem"><img src="assets/logo-kpu.png" alt="Logo Komisi Pemilihan Umum" /></div>
+            <div class="org-head-text">
+              <h2>Komisi Pemilihan Umum (KPU), Padang</h2>
+              <p>Operator Sirekap (KPPS)</p>
+            </div>
+          </div>
+          <span class="exp-date-pill">Nov 2024</span>
+        </div>
+
+        <div class="kpu-photos-row">
+          <div class="kpu-photo-box" onclick="openImageModal('assets/sirekap-bimtek-clean.jpg')">
+            <img class="zoomable" src="assets/sirekap-bimtek-clean.jpg" alt="Bimbingan Teknis (Bimtek) Sirekap & KPPS KPU" style="object-position: center 45%;" />
+            <div class="cap">Bimbingan Teknis (Bimtek) Sirekap &amp; KPPS KPU</div>
+          </div>
+          <div class="kpu-photo-box" onclick="openImageModal('assets/sirekap-tps1-clean.jpg')">
+            <img class="zoomable" src="assets/sirekap-tps1-clean.jpg" alt="Dokumentasi Rekapitulasi Berkas C.Hasil di TPS Pemilu" />
+            <div class="cap">Rekapitulasi Berkas C.Hasil di TPS</div>
+          </div>
+          <div class="kpu-photo-box" onclick="openImageModal('assets/sirekap-tps2-clean.jpg')">
+            <img class="zoomable" src="assets/sirekap-tps2-clean.jpg" alt="Proses Pengolahan Data & Penghitungan Suara TPS" />
+            <div class="cap">Pengolahan Data &amp; Penghitungan Suara</div>
+          </div>
+        </div>
+
+        <div class="kpu-bottom-grid">
+          <div class="info-panel" style="padding:16px 20px; justify-content:center;">
+            <p style="font-size:12px; font-weight:700; color:#374151; margin-bottom:9px; border-left:3.5px solid #dc2626; padding-left:10px;">
+              Menjaga akurasi pencatatan dan pelaporan suara pemilu secara real-time, transparan, dan akuntabel.
+            </p>
+            <ul class="clean-bullets" style="gap:7px;">
+              <li>Mengoperasikan aplikasi <strong>Sirekap Mobile</strong> untuk digitalisasi dan input hasil pemungutan suara dari <strong>250+ pemilih pada 1 TPS</strong> secara akurat dan tepat waktu.</li>
+              <li>Memverifikasi data hasil pemilu sebelum unggah ke sistem guna memastikan kesesuaian data fisik dan digital tanpa diskrepansi.</li>
+              <li>Mendukung administrasi, dokumentasi, dan proses rekapitulasi hasil pemilu.</li>
+              <li>Berkoordinasi dalam pengumpulan dan validasi data selama pelaksanaan pemilu bersama tim KPPS.</li>
+            </ul>
+          </div>
+
+          <div class="kpu-kpi-stack">
+            <div class="kpu-kpi">
+              <strong>250+</strong>
+              <span>Data Pemilih<br/>Terdigitalisasi (1 TPS)</span>
+            </div>
+            <div class="kpu-kpi">
+              <strong>100%</strong>
+              <span>Akurasi Verifikasi<br/>Fisik – Digital (0 Selisih)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: PENGALAMAN KERJA 4 — KARTU PRAKERJA ==================== -->
+    <section id="experience-4" class="slide slide-paper">
+      <div class="slide-num">06</div>
+      <div class="slide-inner">
+        <div class="org-banner-head">
+          <div class="org-banner-left">
+            <div class="org-emblem"><img src="assets/logo-prakerja.png" alt="Logo Kartu Prakerja" /></div>
+            <div class="org-head-text">
+              <h2>Pelatihan Kerja Kartu Prakerja, Padang</h2>
+              <p>Pelatihan Desain Grafis dan Desain Komunikasi Visual</p>
+            </div>
+          </div>
+          <span class="exp-date-pill">Mei 2024</span>
+        </div>
+
+        <div class="design-layout">
+          <!-- Left: Certificate + Details (Words Preserved) -->
+          <div style="display:flex; flex-direction:column; gap:10px; height:100%; min-height:0;">
+            <div class="evidence-card" style="flex-shrink:0;" onclick="openImageModal('assets/sertifikat-prakerja-vokraf.png')">
+              <img class="zoomable" src="assets/sertifikat-prakerja-vokraf.png" alt="Sertifikat Vokraf & Prakerja Desain Grafis Canva" style="height:208px; object-fit:contain; background:#fff;" />
+              <div class="evidence-cap">Sertifikat Penyelesaian Vokraf &amp; Kartu Prakerja</div>
+            </div>
+
+            <div class="info-panel" style="padding:16px 18px; flex:1; min-height:0; justify-content:center;">
+              <p style="font-size:11.8px; font-weight:700; color:#374151; margin-bottom:9px; border-left:3.5px solid #009688; padding-left:10px; line-height:1.45;">
+                Memperkuat ketajaman visual dalam perancangan media promosi dan antarmuka digital modern.
+              </p>
+              <ul class="clean-bullets" style="gap:8px;">
+                <li>Mempelajari dan menerapkan prinsip desain grafis, branding, tipografi, layout, dan teori warna menggunakan <strong>Canva</strong> melalui pelatihan berbasis proyek nyata.</li>
+                <li>Membuat <strong>10+ desain visual</strong> berupa poster, konten media sosial, presentasi, dan materi promosi digital sebagai implementasi hasil pembelajaran.</li>
+                <li>Menghasilkan proyek desain digital berbasis komunikasi visual dan branding guna mendukung komunikasi dan kebutuhan estetika antarmuka sistem.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Real Graphic Design Artboards (All Clickable) -->
+          <div class="design-showcase-grid">
+            <div class="design-artboard tall" onclick="openImageModal('assets/desain-pempek.png')">
+              <img class="zoomable" src="assets/desain-pempek.png" alt="Desain Poster Promosi - Pempek Ikan Tengiri" />
+              <div class="cap">Desain Poster Promosi – Pempek Ikan Tengiri</div>
+            </div>
+            <div class="design-artboard" onclick="openImageModal('assets/desain-choco-cookies.png')">
+              <img class="zoomable" src="assets/desain-choco-cookies.png" alt="Poster Produk - Choco Cookies Rusi Cake" />
+              <div class="cap">Poster Produk – Choco Cookies Rusi Cake</div>
+            </div>
+            <div class="design-artboard logo-fit" onclick="openImageModal('assets/desain-logo-walet.png')">
+              <img class="zoomable" src="assets/desain-logo-walet.png" alt="Desain Logo Brand - home's walet Ayah" />
+              <div class="cap">Desain Logo Brand – home's walet Ayah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: PROYEK UNGGULAN (1 - 3) ==================== -->
+    <section id="projects" class="slide slide-paper">
+      <div class="slide-num">07</div>
+      <div class="slide-inner">
+        <div class="ref-header" style="margin-bottom:10px;">
+          <h2 class="ref-header-title">Proyek Unggulan (1–3)</h2>
+          <div class="ref-header-line"></div>
+        </div>
+
+        <div class="skripsi-banner">
+          <div>
+            <strong>Proyek Unggulan (1–3) :</strong> <em>UI/UX Design, Mobile Programming &amp; Skripsi Sistem Manajemen Percetakan</em>
+          </div>
+          <span class="skripsi-badge">Klik Kartu untuk Detail &amp; Galeri</span>
+        </div>
+
+        <div class="web-trio">
+          <!-- Project 1: Sweet & Crust UI/UX -->
+          <div class="web-card" onclick="openProjectModal('sweetandcrust')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/sweet-and-crust.jpg" alt="Sistem POS & Bakery Management – Sweet & Crust" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">UI/UX Design &bull; Figma</div>
+            <h3>Sistem POS &amp; Bakery Management – Sweet &amp; Crust (UI/UX Design)</h3>
+            <div class="client">Sweet &amp; Crust &middot; Modern Bakeries</div>
+            <p class="web-card-desc">
+              Desain antarmuka sistem POS bakery berbasis UI/UX (Figma) dengan modul kasir cepat, katalog kue dinamis, analitik omzet real-time, dan manajemen tim multi-role.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Figma</span>
+              <span class="pill">UI/UX Design</span>
+              <span class="pill">Point of Sale (POS)</span>
+              <span class="pill">Bakery Management</span>
+              <span class="pill">Product Planning</span>
+              <span class="pill">Market Research</span>
+              <span class="pill">Interactive Prototype</span>
+            </div>
+          </div>
+
+          <!-- Project 2: Waroeng Ngemil -->
+          <div class="web-card" onclick="openProjectModal('waroengngemil')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/waroeng-ngemil.png" alt="Sistem Kasir & Pemesanan F&B – Waroeng Ngemil" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">Mobile Programming &bull; Flutter</div>
+            <h3>Sistem Kasir &amp; Pemesanan F&amp;B – Waroeng Ngemil (Mobile Programming)</h3>
+            <div class="client">Waroeng Ngemil &middot; Flutter &amp; Firebase</div>
+            <p class="web-card-desc">
+              Sistem kasir dan pemesanan F&amp;B berbasis mobile (Flutter &amp; Firebase) dengan modul katalog menu dinamis, keranjang pesanan interaktif, kalkulasi otomatis, dan struk digital real-time.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Flutter</span>
+              <span class="pill">Dart</span>
+              <span class="pill">Firebase Auth</span>
+              <span class="pill">Realtime DB</span>
+              <span class="pill">Point of Sale (POS)</span>
+              <span class="pill">Mobile Programming</span>
+              <span class="pill">UI/UX</span>
+            </div>
+          </div>
+
+          <!-- Project 3: Grafika Jaya Sumbar (Skripsi) -->
+          <div class="web-card" onclick="openProjectModal('grafikajaya')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/gj-dashboard.png" alt="Sistem Manajemen Percetakan & Penjualan – PT. Grafika Jaya Sumbar" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">Skripsi S1 &bull; PHP OOP</div>
+            <h3>Sistem Manajemen Percetakan &amp; Penjualan – PT. Grafika Jaya Sumbar (Skripsi)</h3>
+            <div class="client">PT. Grafika Jaya Sumbar</div>
+            <p class="web-card-desc">
+              Sistem informasi manajemen percetakan berbasis web (PHP OOP &amp; MySQL) dengan modul kasir POS, kontrol stok otomatis, verifikasi pembayaran, dan analitik penjualan (Chart.js).
+            </p>
+            <div class="pill-row">
+              <span class="pill">PHP Native (OOP)</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Chart.js</span>
+              <span class="pill">DataTables</span>
+              <span class="pill">SweetAlert</span>
+              <span class="pill">POS System</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: PROYEK UNGGULAN (4 - 6) ==================== -->
+    <section id="projects-2" class="slide slide-paper">
+      <div class="slide-num">08</div>
+      <div class="slide-inner">
+        <div class="ref-header" style="margin-bottom:10px;">
+          <h2 class="ref-header-title">Proyek Unggulan (4–6)</h2>
+          <div class="ref-header-line"></div>
+        </div>
+
+        <div class="skripsi-banner">
+          <div>
+            <strong>Proyek Unggulan (4–6) :</strong> <em>Web Aplikasi Laravel (Ujian Sertifikasi), Back-Office Apotek &amp; Portal Pariwisata Sumbar</em>
+          </div>
+          <span class="skripsi-badge">Klik Kartu untuk Detail &amp; Galeri</span>
+        </div>
+
+        <div class="web-trio">
+          <!-- Project 4: Sweet & Crust Web Laravel -->
+          <div class="web-card" onclick="openProjectModal('sweetandcrustweb')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/sc-laravel-web.png" alt="Sistem POS & Bakery Management Sweet & Crust – Web Laravel" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">Uji Kompetensi BNSP &bull; Laravel</div>
+            <h3>Sistem POS &amp; Bakery Management Sweet &amp; Crust – Web Laravel (Sertifikasi)</h3>
+            <div class="client">CV. Mediatama Web Indonesia</div>
+            <p class="web-card-desc">
+              Sistem kasir dan manajemen operasional bakery berbasis Laravel &amp; MySQL (Uji Kompetensi Web Programmer) dengan arsitektur MVC, multi-role auth, dan pelaporan omzet real-time.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Laravel</span>
+              <span class="pill">PHP &amp; MySQL</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Point of Sale (POS)</span>
+              <span class="pill">MVC Architecture</span>
+              <span class="pill">Role-Based Auth</span>
+              <span class="pill">CRUD Engine</span>
+            </div>
+          </div>
+
+          <!-- Project 5: Apotek Asyifa -->
+          <div class="web-card" onclick="openProjectModal('apotekasyifa')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/asyifa-dashboard.png" alt="Sistem Manajemen Apotek & Inventaris – Apotek Asyifa" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">Healthcare System &bull; Back-Office</div>
+            <h3>Sistem Manajemen Apotek &amp; Inventaris – Apotek Asyifa (Back-Office)</h3>
+            <div class="client">Apotek Asyifa &middot; PHP &amp; MySQL</div>
+            <p class="web-card-desc">
+              Sistem informasi manajemen apotek berbasis PHP &amp; MySQL (Back-Office System) dengan modul inventaris obat, deteksi kedaluwarsa otomatis, log transaksi, dan analitik omzet (Chart.js).
+            </p>
+            <div class="pill-row">
+              <span class="pill">PHP &amp; MySQL</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Chart.js</span>
+              <span class="pill">DataTables</span>
+              <span class="pill">Pharmacy Management</span>
+              <span class="pill">Back-Office System</span>
+              <span class="pill">Inventory Control</span>
+            </div>
+          </div>
+
+          <!-- Project 6: Ranah Malala -->
+          <div class="web-card" onclick="openProjectModal('ranahmalala')">
+            <div class="laptop-mockup">
+              <div class="laptop-screen">
+                <div class="laptop-cam"></div>
+                <img class="zoomable" src="assets/rm-home.png" alt="Website Pariwisata & Budaya Terpadu – Ranah Malala" />
+                <span class="project-hint-badge">Buka Detail ↗</span>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="web-card-date">Capstone Web &bull; Laravel</div>
+            <h3>Website Pariwisata &amp; Budaya Terpadu – Ranah Malala (Web Programmer)</h3>
+            <div class="client">Provinsi Sumatera Barat &middot; Laravel</div>
+            <p class="web-card-desc">
+              Platform website pariwisata dan kebudayaan terpadu Sumatera Barat berbasis Laravel &amp; MySQL (Proyek Besar Pelatihan Web Programmer) dengan arsitektur MVC, katalog destinasi alam, warisan adat Minang, direktori kuliner, dan desain responsif multi-device.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Laravel</span>
+              <span class="pill">PHP &amp; MySQL</span>
+              <span class="pill">Blade Templating</span>
+              <span class="pill">MVC Architecture</span>
+              <span class="pill">Responsive Web</span>
+              <span class="pill">UI/UX Design</span>
+              <span class="pill">Web Programmer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: SERTIFIKAT & PENGHARGAAN (REF LAYOUT + ALL 10) ==================== -->
+    <section id="certificates" class="slide slide-paper">
+      <div class="slide-num">09</div>
+      <div class="slide-inner">
+        <div class="ref-header" style="margin-bottom:14px;">
+          <h2 class="ref-header-title">Sertifikat &amp; Penghargaan</h2>
+          <div class="ref-header-line"></div>
+        </div>
+
+        <div class="cert-gallery-layout">
+          <div class="cert-10-grid">
+            <!-- Cert 1 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-bnsp.jpg')">
+              <div class="cert-thumb-title">Pemrogram Web Pratama (Junior Web Programmer)</div>
+              <img src="assets/sertifikat-bnsp.jpg" alt="Sertifikat Pemrogram Web Pratama (Junior Web Programmer) - BNSP" />
+              <div class="cert-thumb-sub">BNSP &bull; LSP Teknologi Digital &bull; Agu 2026</div>
+              <a href="pdf/BNSP%20UCI.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF Dokumen</a>
+            </div>
+
+            <!-- Cert 2 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-web.jpg')">
+              <div class="cert-thumb-title">Pelatihan Kerja Web Programmer</div>
+              <img src="assets/sertifikat-web.jpg" alt="Sertifikat Pelatihan Kerja Web Programmer" />
+              <div class="cert-thumb-sub">CV. Mediatama Web Indonesia &bull; Agu – Sep 2026</div>
+              <a href="pdf/Sertifikat_Web.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF Dokumen</a>
+            </div>
+
+            <!-- Cert 3 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-toefl.jpg')">
+              <div class="cert-thumb-title">TOEFL Prediction Test – Score 460</div>
+              <img src="assets/sertifikat-toefl.jpg" alt="Sertifikat TOEFL Prediction Test - Score 460" />
+              <div class="cert-thumb-sub">ETC Akreditasi Nasional &bull; Mei 2026</div>
+            </div>
+
+            <!-- Cert 4 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-penghargaan.jpg')">
+              <div class="cert-thumb-title">Penghargaan Prestasi Perguruan Tinggi (IP 3,57)</div>
+              <img src="assets/sertifikat-penghargaan.jpg" alt="Penghargaan Prestasi Perguruan Tinggi IP 3.57" />
+              <div class="cert-thumb-sub">KORPRI Kantor Gubernur Sumbar &bull; Okt 2025</div>
+              <a href="pdf/Sertifikat_Penghargaan.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF Dokumen</a>
+            </div>
+
+            <!-- Cert 5 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-huawei-datacom-network.png')">
+              <div class="cert-thumb-title">Data Communication and Network</div>
+              <img src="assets/sertifikat-huawei-datacom-network.png" alt="Huawei Data Communication and Network" />
+              <div class="cert-thumb-sub">Huawei ICT Academy &bull; Nov 2025</div>
+            </div>
+
+            <!-- Cert 6 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-huawei-python.png')">
+              <div class="cert-thumb-title">Python Programming Basics</div>
+              <img src="assets/sertifikat-huawei-python.png" alt="Huawei Python Programming Basics" />
+              <div class="cert-thumb-sub">Huawei ICT Academy &bull; Okt 2025</div>
+            </div>
+
+            <!-- Cert 7 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-huawei-algorithm.png')">
+              <div class="cert-thumb-title">Algorithm and Program Design</div>
+              <img src="assets/sertifikat-huawei-algorithm.png" alt="Huawei Algorithm and Program Design" />
+              <div class="cert-thumb-sub">Huawei ICT Academy &bull; Okt 2025</div>
+            </div>
+
+            <!-- Cert 8 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-huawei-hcip.png')">
+              <div class="cert-thumb-title">HCIP-Datacom Core Technology V1.0</div>
+              <img src="assets/sertifikat-huawei-hcip.png" alt="Huawei HCIP-Datacom Core Technology V1.0" />
+              <div class="cert-thumb-sub">Huawei ICT Academy &bull; Okt 2025</div>
+            </div>
+
+            <!-- Cert 9 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-magang.jpg')">
+              <div class="cert-thumb-title">Sertifikat Kelulusan Magang Adm. Pembangunan</div>
+              <img src="assets/sertifikat-magang.jpg" alt="Sertifikat Kelulusan Magang Administrasi Pembangunan" />
+              <div class="cert-thumb-sub">Setda Prov. Sumatera Barat &bull; Mei 2025</div>
+            </div>
+
+            <!-- Cert 10 -->
+            <div class="cert-thumb-card" onclick="openImageModal('assets/sertifikat-prakerja-vokraf.png')">
+              <div class="cert-thumb-title">Sertifikasi Desain Grafis Canva bagi UMKM</div>
+              <img src="assets/sertifikat-prakerja-vokraf.png" alt="Sertifikasi Desain Grafis Canva bagi UMKM" />
+              <div class="cert-thumb-sub">Vokraf &amp; Kartu Prakerja &bull; Mei 2024</div>
+            </div>
+          </div>
+
+          <!-- Right Portrait Anchor matching Reference -->
+          <div class="cert-side-portrait">
+            <img class="zoomable" onclick="openImageModal('assets/foto-profil.jpg')" src="assets/foto-profil.jpg" alt="Rusi Adristi, S.Kom" />
+            <div class="cert-side-summary">
+              <strong>10+ Kredensial Resmi</strong>
+              <span>BNSP Nasional · Huawei ICT Academy · Korpri Sumbar · TOEFL 460 · Setda Sumbar · Prakerja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-tag">
+        <span>Creative Portfolio @rusiadristi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: CONTACT & CLOSING ==================== -->
+    <section id="contact" class="slide slide-closing">
+      <div class="closing-pattern"></div>
+      <div class="slide-num" style="color: rgba(255,255,255,0.72);">10</div>
+
+      <div class="closing-grid">
+        <div>
+          <div class="cover-kicker" style="margin-bottom:16px;">TECHNOLOGY &amp; DIGITAL SOLUTIONS</div>
+          <h2 class="closing-h2">Mari Terhubung &amp;<br/>Berkolaborasi</h2>
+          <p class="closing-desc">
+            Menghubungkan kebutuhan proses bisnis dan kapabilitas rekayasa teknologi digital modern.
+          </p>
+
+          <div class="role-pills">
+            <span class="role-pill">Web Development</span>
+            <span class="role-pill">IT Business Analysis</span>
+            <span class="role-pill">System Analysis</span>
+            <span class="role-pill">UI/UX Design</span>
+            <span class="role-pill">Mobile Development</span>
+          </div>
+
+          <div class="contact-grid">
+            <a class="contact-tile" href="https://linkedin.com/in/rusi-adristi-740655408" target="_blank" rel="noopener noreferrer">
+              <div class="contact-ico">in</div>
+              <div>
+                <div class="contact-lbl">LinkedIn</div>
+                <div class="contact-val">linkedin.com/in/rusi-adristi-740655408</div>
+              </div>
+            </a>
+
+            <a class="contact-tile" href="https://github.com/rusiadristi" target="_blank" rel="noopener noreferrer">
+              <div class="contact-ico">GH</div>
+              <div>
+                <div class="contact-lbl">GitHub</div>
+                <div class="contact-val">github.com/rusiadristi</div>
+              </div>
+            </a>
+
+            <a class="contact-tile" href="mailto:rusiadristi0301@gmail.com">
+              <div class="contact-ico">@</div>
+              <div>
+                <div class="contact-lbl">Email</div>
+                <div class="contact-val">rusiadristi0301@gmail.com</div>
+              </div>
+            </a>
+
+            <a class="contact-tile" href="https://wa.me/6285370009219" target="_blank" rel="noopener noreferrer">
+              <div class="contact-ico">WA</div>
+              <div>
+                <div class="contact-lbl">WhatsApp</div>
+                <div class="contact-val">+62 853-7000-9219</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="closing-right">
+          <div class="closing-arch">
+            <img class="zoomable" onclick="openImageModal('assets/wisuda-portrait.jpg')" src="assets/wisuda-portrait.jpg" alt="Rusi Adristi, S.Kom" />
+          </div>
+          <div class="closing-sign">
+            &copy; 2026 Rusi Adristi. All rights reserved.
+            <small>Padang, Sumatera Barat · S1 Sistem Informasi UPI YPTK</small>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <a href="index.html" style="color:#fff; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); padding:6px 14px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:5px;">
+                ← Pilihan Portofolio
+              </a>
+              <a href="administration.html" style="color:var(--blue-deep); background:#fff; padding:6px 14px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:5px; box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+                Administration Portfolio →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS (CV, PROJECT CAROUSEL, LIGHTBOX) ==================== -->
+
+  <!-- CV Modal -->
+  <div id="cvModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="cv-modal-header">
+        <div class="cv-modal-title">Curriculum Vitae (Technology &amp; IT) - Rusi Adristi</div>
+        <div class="cv-modal-actions">
+          <a id="cvDownloadBtn" href="pdf/CV%20Rusi%20Adristi-IT.pdf" download="CV Rusi Adristi-IT.pdf" class="btn-cv-action" target="_blank" rel="noopener noreferrer">Unduh CV</a>
+          <a id="cvOpenNewTabBtn" href="pdf/CV%20Rusi%20Adristi-IT.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv-action">Tab Baru ↗</a>
+          <button class="close-modal cv-close-btn" onclick="closeCVModal()" aria-label="Tutup Modal">&times;</button>
+        </div>
+      </div>
+      <div class="cv-frame-wrapper">
+        <iframe id="cvFrame" src="" title="CV Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeProjectModal()" aria-label="Tutup Modal">&times;</button>
+      <div class="project-modal-body">
+        <div class="project-modal-media" id="projectModalMedia">
+          <div class="carousel-container">
+            <span class="carousel-counter" id="carouselCounter">1 / 1</span>
+            <div class="carousel-slides" id="carouselSlides"></div>
+            <button class="carousel-btn prev-btn" id="carouselPrevBtn" onclick="moveSlide(-1)" aria-label="Slide Sebelumnya">&#10094;</button>
+            <button class="carousel-btn next-btn" id="carouselNextBtn" onclick="moveSlide(1)" aria-label="Slide Berikutnya">&#10095;</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+          </div>
+          <div class="carousel-thumbs" id="carouselThumbs"></div>
+          <div class="project-modal-features-left" id="projectModalFeaturesLeft"></div>
+        </div>
+        <div class="project-modal-info">
+          <h2 id="projectModalTitle"></h2>
+          <div class="project-modal-tags" id="projectModalTags"></div>
+          <div class="project-modal-desc" id="projectModalDesc"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageModal" class="modal" onclick="closeImageModal()" role="dialog" aria-modal="true">
+    <button class="close-modal" onclick="closeImageModal()" aria-label="Tutup Lightbox">&times;</button>
+    <span class="carousel-counter" id="lightboxCounter" style="top:18px; left:24px; right:auto; display:none; font-size:12px; padding:5px 12px;">1 / 1</span>
+    <button class="carousel-btn prev-btn" id="lightboxPrevBtn" onclick="event.stopPropagation(); moveLightbox(-1)" aria-label="Gambar Sebelumnya" style="left:22px; width:44px; height:44px; font-size:20px; display:none;">&#10094;</button>
+    <img id="imgModalContent" alt="Pratinjau Gambar Penuh" onclick="event.stopPropagation(); moveLightbox(1)" />
+    <button class="carousel-btn next-btn" id="lightboxNextBtn" onclick="event.stopPropagation(); moveLightbox(1)" aria-label="Gambar Selanjutnya" style="right:22px; width:44px; height:44px; font-size:20px; display:none;">&#10095;</button>
+  </div>
+
+  <script>
+    const projectsData = {
+    sweetandcrust: {
+        title: "Sistem POS & Bakery Management – Sweet & Crust (UI/UX Design)",
+        titleEn: "Bakery POS & Management System – Sweet & Crust (UI/UX Design)",
+        tags: [
+            "Figma", "Next.js", "UI/UX Design", "Point of Sale (POS)", "Product Planning",
+            "Market Research", "Bakery Management Concept", "Interactive Prototype"
+        ],
+        images: [
+            "assets/sweet-and-crust.jpg",
+            "assets/sc-login.png",
+            "assets/sc-registrasi.png",
+            "assets/sc-katalog.png",
+            "assets/sc-laporan-omzet.png",
+            "assets/sc-kelola-katalog-mobile.png",
+            "assets/sc-kelola-staf-mobile.png"
+        ],
+        desc: `
+            <p>Sweet & Crust merupakan konsep platform <em>Point of Sale (POS) & Management for Modern Bakeries</em> berbasis mobile yang dirancang di Figma untuk mendukung modernisasi operasional toko roti. Proyek ini mencakup perancangan antarmuka pengguna (UI/UX), riset kebutuhan operasional toko bakery, penyusunan alur kasir terintegrasi (<em>seamless cashier interface</em>), serta perencanaan fitur pelaporan omzet real-time dan manajemen multi-user role. Solusi yang dirancang bertujuan membantu pemilik bakery dan staf dalam efisiensi pencatatan transaksi, katalog varian kue, pengelolaan stok, dan pemantauan performa bisnis secara terintegrasi.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>UI/UX Designer</li>
+                <li>Product Planner</li>
+                <li>Business Analyst</li>
+                <li>Market Researcher</li>
+                <li>Information Architecture & User Flow Designer</li>
+                <li>Interactive Prototyping (Figma)</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Perancangan Desain POS Bakery Modern: Berhasil merancang antarmuka UI/UX aplikasi Point of Sale toko roti modern yang intuitif, mencakup alur kasir cepat, katalog menu dinamis, dan sistem cetak struk digital.</li>
+                <li>High-Fidelity Prototype & Design System: Menghasilkan komponen desain yang konsisten, wireframe detail, dan prototipe interaktif lengkap di Figma untuk simulasi transaksi dan pengujian pengguna.</li>
+                <li>Solusi Digitalisasi Manajemen Toko Roti: Merancang konsep pelaporan omzet real-time, manajemen tim multi-role, dan pemantauan stok untuk meningkatkan efisiensi operasional bisnis bakery.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>Sweet & Crust is a mobile <em>Point of Sale (POS) & Management for Modern Bakeries</em> concept platform designed in Figma to accelerate the digital transformation of bakery store operations. The project encompasses user interface & user experience (UI/UX) design, bakery workflow market research, seamless cashier interface structuring, real-time revenue analytics planning, and multi-user role management. The solution aims to empower bakery owners and staff with streamlined order handling, cake catalog management, live inventory tracking, and integrated business insights.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>UI/UX Designer</li>
+                <li>Product Planner</li>
+                <li>Business Analyst</li>
+                <li>Market Researcher</li>
+                <li>Information Architecture & User Flow Designer</li>
+                <li>Interactive Prototyping (Figma)</li>
+            </ul>
+            <br>
+            Key Achievements & Outcomes:
+            <ul>
+                <li>Modern Bakery POS Design: Successfully designed an intuitive UI/UX for a modern bakery Point of Sale system featuring fast cashier workflows, dynamic menu catalogs, and digital receipt printing.</li>
+                <li>High-Fidelity Prototype & Design System: Created a consistent design system, high-fidelity wireframes, and a comprehensive interactive prototype in Figma for usability testing and user flow simulation.</li>
+                <li>Digitalization Solution for Bakery Management: Conceptualized real-time revenue reporting, multi-user role administration, and inventory monitoring to elevate operational efficiency for bakery businesses.</li>
+            </ul>
+        `,
+        features: [
+            "Seamless Kasir Interface (Transactions): Antarmuka kasir cepat dan mudah untuk pencatatan transaksi pesanan dine-in & takeaway.",
+            "Realtime Sales Reports (Dashboards): Dasbor laporan omzet real-time dan visualisasi grafik tren penjualan 7 hari terakhir.",
+            "Online Product Catalog (Cake Management): Katalog produk kue interaktif dengan kontrol varian, harga, dan ketersediaan stok.",
+            "Multi-user Roles (Staff & Admin): Pemisahan hak akses kerja yang aman antara Admin (manajemen & laporan) dan Kasir (transaksi).",
+            "Easy Bakery Accounting & Print Struk: Rekap histori transaksi otomatis dan detail transaksi dengan fitur cetak struk kasir.",
+            "Manajemen Tim & Pengelolaan Stok: Pengawasan operasional staf toko dan monitoring stok ketersediaan kue."
+        ],
+        featuresEn: [
+            "Seamless Cashier Interface (Transactions): Fast and intuitive POS cashier order logging for dine-in and takeaway.",
+            "Realtime Sales Reports (Dashboards): Real-time revenue reports and 7-day sales trend visualization graphs.",
+            "Online Product Catalog (Cake Management): Interactive cake product catalog with variant, pricing, and stock status control.",
+            "Multi-user Roles (Staff & Admin): Role-based access control strictly separating Admin and Cashier permissions.",
+            "Easy Bakery Accounting & Receipt Printing: Automated transaction history recaps and instant receipt printing.",
+            "Team Management & Stock Control: Store staff operational oversight and live cake inventory monitoring."
+        ]
+    },
+    waroengngemil: {
+        title: "Sistem Kasir & Pemesanan F&B – Waroeng Ngemil (Mobile Programming)",
+        titleEn: "F&B POS & Ordering System – Waroeng Ngemil (Mobile Programming)",
+        tags: [
+            "Flutter", "React Native", "Dart", "Firebase Auth", "Realtime Database",
+            "Cloud Storage", "Point of Sale (POS)", "Mobile Programming", "UI/UX Design"
+        ],
+        images: [
+            "assets/waroeng-ngemil.png",
+            "assets/wn-welcome.png",
+            "assets/wn-login.png",
+            "assets/wn-registrasi.png",
+            "assets/wn-kasir-home.png",
+            "assets/wn-produk.png",
+            "assets/wn-produk-2.png",
+            "assets/wn-keranjang.png",
+            "assets/wn-pembayaran-metode.png",
+            "assets/wn-pembayaran.png",
+            "assets/wn-struk.png"
+        ],
+        desc: `
+            <p>Sistem Kasir dan Pemesanan F&B Waroeng Ngemil merupakan aplikasi mobile berbasis Flutter dan Firebase untuk mengoptimalkan operasional transaksi kuliner secara digital. Sistem ini mengintegrasikan pemilihan katalog menu dinamis, autentikasi akun kasir terenkripsi, manajemen keranjang pesanan interaktif, kalkulasi otomatis subtotal dan pajak, hingga penerbitan struk transaksi digital (paperless) secara real-time.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Full-Stack Mobile Developer (Flutter, Dart, Firebase)</li>
+                <li>Mobile UI/UX Designer & Prototyper (Mobile-First Experience)</li>
+                <li>Cloud Database & Authentication Architect (Firebase)</li>
+                <li>Mobile State Management & Business Logic Engineer</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Digitalisasi Alur Transaksi Kasir: Mentransformasi pencatatan pesanan manual ke aplikasi mobile POS untuk meminimalkan antrean dan mempercepat checkout pesanan.</li>
+                <li>Integrasi Cloud Backend (Firebase): Mengamankan autentikasi kasir serta menyinkronkan data katalog produk dan transaksi secara instan via cloud realtime database.</li>
+                <li>Kalkulasi Pesanan Presisi: Mengembangkan keranjang belanja reaktif dengan kalkulasi otomatis subtotal, diskon, pajak, dan kembalian secara akurat tanpa redundansi data.</li>
+                <li>Struk Transaksi Digital (Paperless): Menghasilkan bukti pembayaran digital instan berbasis kode transaksi unik guna meningkatkan efisiensi dan transparansi operasional.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>The Waroeng Ngemil F&B POS and Ordering System is a mobile application built with Flutter and Firebase designed to optimize digital culinary transactions. The platform integrates dynamic menu catalogs, encrypted cashier authentication, interactive cart management, automated subtotal and tax calculations, and instant paperless digital receipt generation in real-time.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>Full-Stack Mobile Developer (Flutter, Dart, Firebase)</li>
+                <li>Mobile UI/UX Designer & Prototyper (Mobile-First Experience)</li>
+                <li>Cloud Database & Authentication Architect (Firebase)</li>
+                <li>Mobile State Management & Business Logic Engineer</li>
+            </ul>
+            <br>
+            Key Achievements:
+            <ul>
+                <li>Operational Cashier Digitalization: Streamlined manual order taking into a mobile POS app, reducing queue times and accelerating checkout.</li>
+                <li>Serverless Cloud Integration (Firebase): Secured cashier authentication and synchronized menu catalogs and transaction data in real-time.</li>
+                <li>Accurate Order Calculation: Engineered a reactive cart computing subtotals, discounts, taxes, and change accurately without data redundancy.</li>
+                <li>Paperless Digital Receipts: Generated instant digitized payment receipts with unique transaction IDs for operational efficiency.</li>
+            </ul>
+        `,
+        features: [
+            "Katalog Menu & Produk Dinamis: Pengelolaan dan penataan daftar menu kuliner secara fleksibel.",
+            "Autentikasi Kasir (Firebase Auth): Sistem verifikasi login akun kasir yang terenkripsi dan aman.",
+            "Keranjang Pesanan Interaktif: Penambahan, pengurangan, dan penyesuaian item menu secara responsif.",
+            "Kalkulasi Total Otomatis: Perhitungan tagihan pesanan, pajak, diskon, hingga uang kembalian secara presisi.",
+            "Struk Digital Real-Time: Pembuatan tanda bukti transaksi digital tanpa kertas (paperless) sesaat setelah pembayaran selesai."
+        ],
+        featuresEn: [
+            "Dynamic Menu Catalog: Flexible organization and presentation of food & beverage listings.",
+            "Cashier Authentication (Firebase Auth): Secure, encrypted cashier account authorization.",
+            "Interactive Order Cart: Responsive real-time increment, decrement, and item adjustments.",
+            "Automated Bill Calculation: Accurate calculation of subtotal, discounts, taxes, and change.",
+            "Real-Time Digital Receipt: Instant paperless digital proof of payment generated upon checkout."
+        ]
+    },
+    goswift: {
+        title: "Platform E-Tiket Bus GoSwift (GEMASTIK XVIII & EA IX)",
+        titleEn: "Platform E-Tiket Bus GoSwift (GEMASTIK XVIII & EA IX)",
+        tags: [
+            "Figma", "Business Model Canvas (BMC)", "UI/UX Design", 
+            "Market Research", "Fintech Integration Concept", 
+            "Digital Payment System", "Product Planning"
+        ],
+        images: [
+            "assets/goswift.png"
+        ],
+        desc: `
+            <p>GoSwift merupakan konsep platform penjualan tiket bus AKDP berbasis digital yang dirancang untuk mendukung transformasi digital transportasi darat di Sumatera Barat. Proyek ini mencakup penyusunan Business Model Canvas (BMC), market research, business plan, strategi monetisasi, serta perancangan UI/UX aplikasi. Solusi yang dirancang bertujuan membantu perusahaan otobus dalam digitalisasi penjualan tiket, manajemen kursi, pembayaran digital, serta pelaporan operasional secara terintegrasi untuk meningkatkan efisiensi layanan dan operasional bisnis.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Business Analyst</li>
+                <li>UI/UX Designer</li>
+                <li>Product Planner</li>
+                <li>Market Researcher</li>
+                <li>Business Model Canvas (BMC) Development</li>
+                <li>Business Plan Development</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Entrepreneurship Award IX (Rencana Bisnis): Berhasil mempresentasikan inovasi ini di hadapan dewan juri nasional dan terpilih sebagai finalis.</li>
+                <li>GEMASTIK XVIII (Pengembangan Bisnis TIK): Berhasil menghasilkan Business Model Canvas, analisis pasar, dan strategi monetisasi untuk mendukung pengembangan platform GoSwift.</li>
+                <li>Solusi digitalisasi transportasi darat AKDP di wilayah Sumatera Barat.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>GoSwift is a digital AKDP bus ticketing platform concept designed to accelerate the digital transformation of land passenger transport in West Sumatra. The project encompasses Business Model Canvas (BMC) formulation, market research, business plan development, monetization strategy, and comprehensive UI/UX application design. The designed solution aims to assist bus operators in digitizing ticket sales, seat management, digital payments, and integrated operational reporting to enhance service efficiency and business operations.</p>
+            <br>
+            My Roles:
+            <ul>
+                <li>Business Analyst</li>
+                <li>UI/UX Designer</li>
+                <li>Product Planner</li>
+                <li>Market Researcher</li>
+                <li>Business Model Canvas (BMC) Development</li>
+                <li>Business Plan Development</li>
+            </ul>
+            <br>
+            Achievements:
+            <ul>
+                <li>Entrepreneurship Award IX (Business Plan): Successfully pitched the innovation before the national jury panel and selected as a finalist.</li>
+                <li>GEMASTIK XVIII (ICT Business Development): Successfully formulated Business Model Canvas, market analysis, and monetization strategy to support GoSwift platform development.</li>
+                <li>Digitalization solution for AKDP intercity land transport across West Sumatra.</li>
+            </ul>
+        `,
+        features: [
+            "Pemesanan Tiket Online: Pemesanan tiket bus AKDP secara online.",
+            "Jadwal & Rute Real-Time: Informasi jadwal, rute, dan ketersediaan kursi secara real-time.",
+            "Pemilihan Kursi Interaktif: Pemilihan kursi interaktif.",
+            "E-Ticket Berbasis QR Code: E-Ticket berbasis QR Code.",
+            "Pembayaran Digital: Pembayaran digital (QRIS, E-Wallet, Virtual Account, Transfer Bank).",
+            "Dashboard Laporan Operasional: Dashboard laporan penjualan dan operasional.",
+            "Sistem Notifikasi: Sistem notifikasi perjalanan dan status pemesanan.",
+            "Manajemen Data Pelanggan: Manajemen data pelanggan dan analisis transaksi."
+        ],
+        featuresEn: [
+            "Online Ticket Booking: Online booking for AKDP bus tickets.",
+            "Real-Time Schedule & Route: Real-time schedule, route, and seat availability information.",
+            "Interactive Seat Selection: Interactive seat selection layout.",
+            "QR Code E-Ticket: QR Code-based digital E-Ticket.",
+            "Digital Payments: Digital payment integration (QRIS, E-Wallet, Virtual Account, Bank Transfer).",
+            "Operational Dashboard: Sales and operational reporting dashboard.",
+            "Trip Notification System: Travel alerts and order status notifications.",
+            "Customer Data Management: Customer data management and transaction analytics."
+        ]
+    },
+    grafikajaya: {
+        title: "Sistem Informasi Manajemen Percetakan & Penjualan – PT. Grafika Jaya Sumbar (Skripsi)",
+        titleEn: "Printing & Sales Management System – PT. Grafika Jaya Sumbar (Thesis)",
+        tags: [
+            "PHP Native (OOP)", "MySQL", "HTML5 & CSS3", "JavaScript & jQuery", 
+            "Bootstrap", "Chart.js", "DataTables", "SweetAlert", "Point of Sale (POS)"
+        ],
+        images: [
+            "assets/grafika-jaya-sumbar.png",
+            "assets/gj-dashboard.png",
+            "assets/gj-produk.png",
+            "assets/gj-pesanan.png",
+            "assets/gj-pos.png",
+            "assets/gj-laporan.png",
+            "assets/gj-pengguna.png",
+            "assets/gj-pengaturan.png"
+        ],
+        desc: `
+            <p>Sistem Informasi Manajemen Percetakan dan Penjualan pada PT. Grafika Jaya Sumbar merupakan solusi digital berbasis web (PHP Native OOP & MySQL) untuk mengatasi kendala pencatatan manual operasional percetakan. Sistem ini mengintegrasikan manajemen inventaris produk, modul kasir Point of Sale (POS) dengan kalkulasi PPN 11%, alur verifikasi bukti pembayaran digital, hingga penyusunan laporan keuangan otomatis dan visualisasi tren penjualan real-time.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Full-Stack Web Developer (PHP Native OOP, MySQL, JavaScript, Bootstrap)</li>
+                <li>Database Architect & Relational Schema Designer</li>
+                <li>Business Process Analyst & System Flow Designer</li>
+                <li>Frontend & Dashboard Analytics Engineer (Chart.js & DataTables)</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Digitalisasi Alur Transaksi: Mentransformasi pencatatan konvensional ke sistem POS digital untuk meminimalkan <em>human error</em> serta mengotomatiskan kalkulasi harga dan PPN 11%.</li>
+                <li>Otomatisasi Laporan Keuangan: Memangkas waktu penyusunan laporan penjualan harian dan bulanan menjadi instan dengan filter tanggal dan ekspor data siap cetak (CSV/Print).</li>
+                <li>Pengendalian Stok Real-Time: Menjaga akurasi persediaan fisik dan sistem melalui sinkronisasi stok otomatis pasca-transaksi.</li>
+                <li>Transparansi Verifikasi Pembayaran: Mempercepat validasi transaksi non-tunai melalui peninjauan bukti transfer digital secara terpusat.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>The Printing and Sales Management Information System at PT. Grafika Jaya Sumbar is a web-based enterprise solution (PHP Native OOP & MySQL) built to eliminate operational bottlenecks in manual logging. The platform centralizes product inventory management, Point of Sale (POS) checkout with automated 11% VAT calculation, multi-stage order workflows with digital payment slip verification, and automated financial reporting.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>Full-Stack Web Developer (PHP Native OOP, MySQL, JavaScript, Bootstrap)</li>
+                <li>Database Architect & Relational Schema Designer</li>
+                <li>Business Process Analyst & System Flow Designer</li>
+                <li>Frontend & Dashboard Analytics Engineer (Chart.js & DataTables)</li>
+            </ul>
+            <br>
+            Key Achievements:
+            <ul>
+                <li>Operational Workflow Digitalization: Streamlined conventional receipts into a digital POS, eliminating human errors and automating price and 11% VAT calculations.</li>
+                <li>Automated Financial Reporting: Cut report preparation times into instant summaries with date filters, printable formats, and CSV exports.</li>
+                <li>Real-Time Stock Synchronization: Maintained inventory accuracy between physical stock and system records automatically upon transaction.</li>
+                <li>Payment Verification Transparency: Accelerated non-cash payment validation through centralized digital transfer slip verification.</li>
+            </ul>
+        `,
+        features: [
+            "Executive Dashboard & Sales Analytics: Metrik pendapatan bulanan, total produk aktif, dan grafik tren penjualan dinamis (Chart.js).",
+            "Master Product & Inventory Control: Pengelolaan terpusat produk cetak & ATK dengan pembaruan stok otomatis.",
+            "Point of Sale (POS) Module: Kasir terpadu (tunai & transfer), hitung subtotal & PPN 11%, kalkulasi kembalian, dan catatan transaksi.",
+            "Order Processing & Payment Verification: Alur pesanan bertahap (Pending, Proses, Sukses, Tolak) dengan peninjauan bukti transfer digital.",
+            "Role-Based Access Control (RBAC): Hak akses berjenjang untuk Direktur Utama/Admin, Kasir, dan Pelanggan.",
+            "Financial Reporting & Export Engine: Rekap transaksi berkala dengan filter rentang tanggal, cetak dokumen, dan ekspor CSV.",
+            "Store Profile & Receipt Settings: Kustomisasi identitas perusahaan, data kontak, unggah logo resmi, dan catatan struk."
+        ],
+        featuresEn: [
+            "Executive Dashboard & Sales Analytics: Monthly revenue metrics, product counts, and dynamic sales trend graphs (Chart.js).",
+            "Master Product & Inventory Control: Centralized printing & stationery product database with automated stock decrement.",
+            "Point of Sale (POS) Module: Integrated cashier supporting cash/transfer, 11% VAT computation, and change calculation.",
+            "Order Processing & Payment Verification: Multi-step order lifecycle (Pending, Processing, Completed, Rejected) with digital slip review.",
+            "Role-Based Access Control (RBAC): Multi-level authorization for Director/Admin, Cashier, and Customers.",
+            "Financial Reporting & Export Engine: Date-range filtered sales recapitulation with document printing and CSV exports.",
+            "Store Profile & Receipt Settings: Corporate identity management, contact details, official logo, and custom receipt notes."
+        ]
+    },
+    sweetandcrustweb: {
+        title: "Sistem POS & Bakery Management Sweet & Crust – Web Laravel (Ujian Sertifikasi)",
+        titleEn: "Sweet & Crust POS & Bakery Management – Laravel Web App (Certification Project)",
+        tags: [
+            "Laravel Framework", "Next.js", "PHP & MySQL", "Bootstrap", "Point of Sale (POS)",
+            "MVC Architecture", "Role-Based Auth", "CRUD Engine", "Web Programmer Certification"
+        ],
+        images: [
+            "assets/sc-laravel-web.png",
+            "assets/sc-form-login.png",
+            "assets/sc-form-registrasi.png",
+            "assets/sc-pos-transaksi.png",
+            "assets/sc-tabel-omzet.png",
+            "assets/sc-kelola-katalog.png",
+            "assets/sc-kelola-staf.png"
+        ],
+        desc: `
+            <p>Sweet & Crust Web App merupakan sistem informasi kasir dan manajemen operasional toko roti berbasis web yang dikembangkan menggunakan Laravel Framework (PHP & MySQL) sebagai proyek tugas akhir dan uji kompetensi program pelatihan Web Programmer. Sistem ini dirancang untuk mendigitalisasi proses transaksi kasir, manajemen stok kue harian, serta pelaporan keuangan operasional toko roti secara terintegrasi.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Full-Stack Web Developer (Laravel Framework, PHP, MySQL, Blade Templating)</li>
+                <li>Database Architect & Relational Schema Designer (MySQL & Eloquent ORM)</li>
+                <li>Backend API & Security Engineer (Role-Based Authentication & Session Management)</li>
+                <li>Frontend Integration & Responsive UI Developer (Bootstrap & JavaScript)</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Implementasi Arsitektur MVC & CRUD Lengkap: Membangun sistem web terstruktur berbasis framework Laravel dengan modul CRUD inventaris kue, manajemen kategori, dan pengelolaan akun staf.</li>
+                <li>Multi-Role Authentication & Keamanan Akses: Menerapkan pemisahan hak akses kerja yang aman antara level Admin (analisis omzet, kontrol stok, kelola staf) dan Kasir (transaksi cepat dan cetak struk).</li>
+                <li>Otomatisasi Kalkulasi Transaksi & Omzet: Mengembangkan modul kasir interaktif dengan kalkulasi total otomatis, pencatatan histori pesanan, dan pembaruan stok real-time pasca-transaksi.</li>
+                <li>Kelulusan Uji Kompetensi Pelatihan: Berhasil menyelesaikan proyek akhir pelatihan Web Programmer dengan predikat sangat memuaskan dan memenuhi standar sertifikasi teknis.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>Sweet & Crust Web App is a digital Point of Sale (POS) and bakery operations management web application built with the Laravel Framework (PHP & MySQL) as the capstone certification project for the Web Programmer training program. The system digitalizes cashier checkout workflows, daily bakery inventory controls, and financial reporting into an integrated web ecosystem.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>Full-Stack Web Developer (Laravel Framework, PHP, MySQL, Blade Templating)</li>
+                <li>Database Architect & Relational Schema Designer (MySQL & Eloquent ORM)</li>
+                <li>Backend API & Security Engineer (Role-Based Authentication & Session Management)</li>
+                <li>Frontend Integration & Responsive UI Developer (Bootstrap & JavaScript)</li>
+            </ul>
+            <br>
+            Key Achievements:
+            <ul>
+                <li>Full MVC Architecture & CRUD Implementation: Engineered a clean MVC web structure in Laravel covering dynamic catalog CRUD, category administration, and staff management.</li>
+                <li>Multi-Role Authentication & Security: Enforced role-based access control segregating Admin (revenue analytics, stock replenishment, staff control) and Cashier duties.</li>
+                <li>Automated Billing & Sales Recapitulation: Built an interactive POS cashier module automating order totals, live inventory decrement, and revenue aggregation.</li>
+                <li>Certification Project Distinction: Successfully accomplished the Web Programmer final capstone examination with outstanding distinction according to technical standards.</li>
+            </ul>
+        `,
+        features: [
+            "Seamless Web POS Interface: Modul kasir berbasis web yang cepat untuk pencatatan pesanan dan kalkulasi total otomatis.",
+            "Real-time Sales & Revenue Analytics: Dasbor laporan omzet real-time dengan grafik tren penjualan 7 hari terakhir.",
+            "Master Catalog & Inventory Management: Pengelolaan data produk kue, harga, varian, dan sinkronisasi stok otomatis (CRUD).",
+            "Role-Based Authentication: Autentikasi berjenjang yang aman memisahkan wewenang antara Admin dan Kasir.",
+            "Riwayat Transaksi & Cetak Struk: Rekap histori penjualan komprehensif dan pembuatan bukti transaksi digital.",
+            "Manajemen Staf Toko: Pengelolaan data akun dan hak akses operasional kasir toko roti."
+        ],
+        featuresEn: [
+            "Seamless Web POS Interface: High-speed web cashier module for rapid order processing and automated billing calculation.",
+            "Real-time Sales & Revenue Analytics: Live revenue dashboards with 7-day sales trend visualization graphs.",
+            "Master Catalog & Inventory Management: Dynamic cake product catalog, pricing, variants, and automated stock synchronization (CRUD).",
+            "Role-Based Authentication: Secure multi-tier authentication strictly separating Admin and Cashier privileges.",
+            "Transaction History & Receipt Printing: Comprehensive sales audit logs and digital receipt generation.",
+            "Staff Account Management: Administration of cashier user credentials and store permissions."
+        ]
+    },
+    apotekasyifa: {
+        title: "Sistem Manajemen Apotek & Inventaris – Apotek Asyifa (Back-Office)",
+        titleEn: "Pharmacy & Inventory Management System – Apotek Asyifa (Back-Office)",
+        tags: [
+            "PHP & MySQL", "Bootstrap", "Chart.js", "DataTables", 
+            "Pharmacy Management", "Back-Office System", "Inventory Control", "Expiration Risk Alert"
+        ],
+        images: [
+            "assets/apotek-asyifa.jpg",
+            "assets/asyifa-dashboard.png",
+            "assets/asyifa-kedaluwarsa.png",
+            "assets/asyifa-kategori.png",
+            "assets/asyifa-pemasok.png",
+            "assets/asyifa-penjualan.png",
+            "assets/asyifa-pembelian.png"
+        ],
+        desc: `
+            <p>Apotek Asyifa merupakan sistem informasi manajemen operasional apotek berbasis web (<em>Pharmacy Back-Office System</em>) yang dikembangkan dengan PHP & MySQL untuk mengoptimalkan tata kelola inventaris obat, pengawasan masa kedaluwarsa, dan pencatatan riwayat transaksi farmasi.</p>
+            <p>Berfokus pada administrasi <em>back-office</em>, sistem ini mengintegrasikan master data obat, kategori, unit sediaan, direktori pemasok (<em>supplier</em>), pemantauan stok kritis, deteksi dini obat kedaluwarsa (&lt; 60 hari) beserta lokasi rak penyimpanan, serta pencatatan audit log transaksi pembelian dan penjualan dengan visualisasi analitik omzet berbasis Chart.js.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Full-Stack Web Developer (PHP, MySQL, JavaScript, Bootstrap)</li>
+                <li>Database Architect & Relational Schema Designer</li>
+                <li>Business Process Analyst & System Flow Designer</li>
+                <li>Frontend & Data Visualization Engineer (Chart.js & DataTables)</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Digitalisasi Tata Kelola Farmasi: Menyatukan pengelolaan master obat, unit dosis, kategori, dan pemasok ke dalam sistem terpusat untuk mencegah selisih stok.</li>
+                <li>Mitigasi Risiko Obat Kedaluwarsa: Menerapkan sistem peringatan dini obat hampir kedaluwarsa (&lt; 60 hari) dan pemetaan rak guna menekan potensi kerugian dan menjaga mutu obat.</li>
+                <li>Pencatatan Transaksi & Audit Log: Mengotomatiskan pencatatan riwayat transaksi pembelian distributor dan penjualan dengan nomor referensi unik.</li>
+                <li>Visualisasi Data & Laporan Finansial: Mengembangkan grafik tren omzet, diagram komparasi kategori (Antibiotik vs Salep), serta rekapitulasi data siap ekspor.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>Apotek Asyifa is a web-based <em>Pharmacy Back-Office Management System</em> developed using PHP & MySQL to streamline pharmaceutical inventory control, expiration risk monitoring, and transaction auditing.</p>
+            <p>Tailored for back-office administration, the platform centralizes master drug records, categories, dosage units, supplier profiles, out-of-stock tracking, early expiration detection (&lt; 60 days) with shelf/rack mapping, and structured sales and purchase logging backed by Chart.js revenue analytics.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>Full-Stack Web Developer (PHP, MySQL, JavaScript, Bootstrap)</li>
+                <li>Database Architect & Relational Schema Designer</li>
+                <li>Business Process Analyst & System Flow Designer</li>
+                <li>Frontend & Data Visualization Engineer (Chart.js & DataTables)</li>
+            </ul>
+            <br>
+            Key Achievements:
+            <ul>
+                <li>Centralized Pharmacy Digitalization: Consolidated drug catalogs, dosage units, categories, and supplier records into an integrated relational database.</li>
+                <li>Drug Expiration Risk Mitigation: Implemented automated alerts for near-expiry drugs (&lt; 60 days) and shelf mapping to eliminate waste and uphold quality standards.</li>
+                <li>Structured Transaction Auditing: Automated purchase and sales record keeping with unique reference tracking codes.</li>
+                <li>Data Visualization & Reporting Engine: Delivered interactive sales trend graphs, category comparisons (Antibiotics vs Ointments), and export-ready financial logs.</li>
+            </ul>
+        `,
+        features: [
+            "Dasbor Eksekutif: Metrik real-time total obat, kategori, pemasok, unit, serta ringkasan total pembelian dan penjualan.",
+            "Deteksi Dini Obat Kedaluwarsa (< 60 Hari): Monitoring otomatis status obat kedaluwarsa dan peringatan mendekati batas kedaluwarsa beserta nomor rak simpan.",
+            "Log Transaksi Penjualan & Pembelian: Pencatatan riwayat transaksi masuk (distributor) dan keluar (penjualan) dengan nomor referensi unik.",
+            "Grafik Omzet & Varian Terlaris: Visualisasi tren penjualan berkala dan monitoring varian obat terlaris berbasis Chart.js.",
+            "Grafik Komparasi Kategori Farmasi: Analisis perbandingan volume penjualan antar kelompok obat (misal: Antibiotik vs Salep).",
+            "Master Data Obat & Pemasok: Pengelolaan basis data katalog obat, kategori, satuan unit sediaan, dan direktori supplier resmi.",
+            "Ekspor Laporan Finansial (DataTables): Filter rentang tanggal dan ekspor data pembukuan lengkap (Copy, CSV, Print)."
+        ],
+        featuresEn: [
+            "Executive Dashboard: Real-time overview of total medicines, categories, suppliers, units, and cumulative sales/purchases.",
+            "Early Expiration Detection (< 60 Days): Automated alerts for expired and near-expiry drugs with designated shelf/rack storage numbers.",
+            "Sales & Purchase Transaction Logs: Structured logging for distributor procurement and sales with unique reference codes.",
+            "Revenue Trends & Bestseller Analytics: Interactive revenue trend lines and top-selling pharmaceutical variant tracking (Chart.js).",
+            "Category Comparison Bar Chart: Comparative analytics visualizing sales distribution across drug categories.",
+            "Master Medicine & Supplier Data: Comprehensive database management for drug items, categories, dosage units, and verified suppliers.",
+            "DataTables Export Engine: Flexible date filtering with instant multi-format data export (Copy, CSV, Print)."
+        ]
+    },
+    ranahmalala: {
+        title: "Website Pariwisata & Budaya Terpadu Sumatera Barat – Ranah Malala (Pelatihan Web Programmer)",
+        titleEn: "Integrated Tourism & Cultural Portal of West Sumatra – Ranah Malala (Web Programmer)",
+        tags: [
+            "Laravel Framework", "Next.js", "PHP & MySQL", "Blade Templating", "MVC Architecture",
+            "Bootstrap", "Responsive Design", "UI/UX Design", "Web Programmer Project"
+        ],
+        images: [
+            "assets/ranah-malala.png",
+            "assets/rm-home.png",
+            "assets/rm-wisata.png",
+            "assets/rm-budaya.png",
+            "assets/rm-kuliner.png",
+            "assets/rm-tentang.png"
+        ],
+        desc: `
+            <p>Ranah Malala merupakan platform website pariwisata dan kebudayaan terpadu Sumatera Barat yang dikembangkan dengan Laravel Framework (PHP & MySQL) sebagai proyek besar dalam program pelatihan Web Programmer. Website ini dirancang untuk mempromosikan keindahan alam Ranah Minang, warisan seni dan adat budaya Minangkabau (seperti Rumah Gadang, Tari Piring, Songket Pandai Sikek, dan Silek Tradisional), kekayaan kuliner daerah, serta informasi geografi wilayah dengan arsitektur MVC dan antarmuka modern yang responsif di berbagai perangkat.</p>
+            <br>
+            Peran Saya:
+            <ul>
+                <li>Full-Stack Web Developer (Laravel Framework, PHP, MySQL, Blade Templating)</li>
+                <li>Frontend UI/UX Designer & Responsive Layout Engineer (Bootstrap & JavaScript)</li>
+                <li>Database Architect & Eloquent ORM Schema Designer</li>
+                <li>Information Architecture & Interactive Catalog Developer</li>
+            </ul>
+            <br>
+            Pencapaian:
+            <ul>
+                <li>Pengembangan Web Berbasis Framework Laravel: Mengimplementasikan pola arsitektur MVC (Model-View-Controller) dengan Blade Templating dan Eloquent ORM untuk manajemen data pariwisata yang terstruktur.</li>
+                <li>Perancangan Portal Pariwisata Digital Modern: Berhasil membangun platform informasi wisata terintegrasi dengan katalog destinasi, panduan budaya, dan eksplorasi kuliner Minangkabau.</li>
+                <li>Antarmuka Responsif & Multi-Device: Mengimplementasikan desain modern yang adaptif optimal di berbagai ukuran layar (desktop, laptop, tablet, dan smartphone).</li>
+                <li>Proyek Besar Pelatihan Web Programmer: Menyelesaikan proyek besar pelatihan web dengan standarisasi fungsionalitas Laravel, keamanan autentikasi, dan estetika antarmuka yang optimal.</li>
+            </ul>
+        `,
+        descEn: `
+            <p>Ranah Malala is an integrated West Sumatra tourism and cultural web platform developed using the Laravel Framework (PHP & MySQL) as a major capstone project in the Web Programmer training program. The website is designed to promote the natural beauty of Ranah Minang, Minangkabau traditional arts and cultural heritage (such as Rumah Gadang, Tari Piring, Songket Pandai Sikek, and Traditional Silek), authentic local culinary delights, and regional geographic information through clean MVC architecture and a responsive multi-device interface.</p>
+            <br>
+            My Key Roles:
+            <ul>
+                <li>Full-Stack Web Developer (Laravel Framework, PHP, MySQL, Blade Templating)</li>
+                <li>Frontend UI/UX Designer & Responsive Layout Engineer (Bootstrap & JavaScript)</li>
+                <li>Database Architect & Eloquent ORM Schema Designer</li>
+                <li>Information Architecture & Interactive Catalog Developer</li>
+            </ul>
+            <br>
+            Key Achievements:
+            <ul>
+                <li>Laravel Framework Full-Stack Engineering: Implemented clean MVC (Model-View-Controller) patterns with Blade Templating and Eloquent ORM for structured tourism data management.</li>
+                <li>Modern Digital Tourism Portal Development: Successfully engineered an integrated tourism platform featuring destination catalogs, cultural heritage guides, and Minangkabau culinary exploration.</li>
+                <li>Responsive Multi-Device Interface: Implemented a fluid adaptive layout ensuring optimal viewing and interaction across desktop, laptop, tablet, and mobile screens.</li>
+                <li>Web Programmer Training Capstone: Delivered a comprehensive web capstone project adhering to technical functionality standards in Laravel and intuitive UI/UX design.</li>
+            </ul>
+        `,
+        features: [
+            "Halaman Utama Modern & Interaktif: Tampilan beranda dinamis dengan hero section selamat datang di Ranah Minang.",
+            "Katalog Wisata Alam & Destinasi: Eksplorasi tempat wisata lengkap seperti Lembah Harau, Danau Maninjau, Jam Gadang, dan Danau Singkarak.",
+            "Warisan Adat & Budaya Minangkabau: Informasi mendalam mengenai Rumah Gadang, Tari Piring, Songket Pandai Sikek, dan Silek Tradisional.",
+            "Eksplorasi Kuliner Khas Daerah: Direktori ragam kuliner otentik Minangkabau beserta deskripsi dan keunikannya.",
+            "Informasi & Geografi Wilayah: Rangkuman profil geografis, demografi, dan wilayah administratif Sumatera Barat.",
+            "Autentikasi Akun Pengguna: Sistem login dan registrasi anggota yang aman untuk personalisasi pengguna.",
+            "Desain Responsif Multi-Platform: Tampilan optimal dan adaptif untuk perangkat desktop, tablet, maupun smartphone."
+        ],
+        featuresEn: [
+            "Modern & Interactive Home Page: Dynamic landing page featuring a welcoming hero section to Ranah Minang.",
+            "Nature & Destination Catalog: Comprehensive travel guide to Lembah Harau, Lake Maninjau, Jam Gadang, and Lake Singkarak.",
+            "Minangkabau Cultural Heritage: Detailed showcases of Rumah Gadang, Tari Piring, Songket Pandai Sikek, and Traditional Silek.",
+            "Authentic Culinary Exploration: Directory of traditional West Sumatran culinary treasures and specialties.",
+            "Regional & Geographic Profiles: Complete geographic, demographic, and administrative overview of West Sumatra.",
+            "User Account Authentication: Secure user registration and login system for membership management.",
+            "Responsive Multi-Device Layout: Fluid adaptive layout across desktop, laptop, tablet, and mobile screens."
+        ]
+    },
+    };
+
+    let currentSlideIndex = 0;
+    let modalSlides = [];
+    let lightboxSlides = [];
+    let lightboxIndex = 0;
+    let currentLang = 'id';
+    let activeProjectId = null;
+
+    const PHRASE_EN = {"Website Pariwisata \u0026 Budaya Terpadu – Ranah Malala (Web Programmer)":"Integrated Tourism \u0026amp; Cultural Portal – Ranah Malala (Web Programmer)","Bimbingan Teknis (Bimtek) Sirekap \u0026 KPPS KPU":"Sirekap \u0026amp; KPPS Technical Guidance (KPU)","Sistem Pencatatan \u0026 Disposisi Surat Masuk \u0026 Keluar":"Incoming \u0026amp; Outgoing Mail Management System","Sertifikat Kelulusan Magang Adm. Pembangunan":"Development Administration Internship Certificate","Memanfaatkan library atau komponen yang telah tersedia untuk mendukung pengembangan aplikasi.":"Utilized existing libraries and reusable components to support application development.","Melakukan instalasi dan konfigurasi software tools yang digunakan dalam pengembangan program.":"Installed and configured \u003cem\u003esoftware tools\u003c/em\u003e used in program development.","Curriculum Vitae (Technology \u0026 IT) - Rusi Adristi":"Curriculum Vitae (Technology \u0026amp; IT) - Rusi Adristi","35 Transaksi · Mitigasi Rp 97,08 Juta":"35 Transactions \u0026middot; Mitigated Rp 97.08M","77 Entitas Kerja · Hemat Rp 179,1 Juta":"77 Work Entities \u0026middot; Saved Rp 179.1M","Unduh CV":"Download CV","Operasional Pengolahan Data Kantor":"Office Data Processing Operations","Sistem audit dan rekonsiliasi data transaksi otomatis dengan engine pencocokan, deteksi selisih nilai, dan kertas kerja audit.":"Automated transaction reconciliation and data audit system featuring matching engines, variance detection, and audit workpapers.","Tata Persuratan":"Official Mail Standards","Kemampuan Adaptasi":"Adaptability","Rekapitulasi Berkas C.Hasil di TPS":"TPS C.Hasil Tally Sheet Recapitulation","Sistem Kasir \u0026 Pemesanan F\u0026B – Waroeng Ngemil (Mobile Programming)":"F\u0026amp;B POS \u0026amp; Ordering System – Waroeng Ngemil (Mobile Programming)","Audit Kualitas Data":"Data Quality Audit","Analisis Sistem Informasi":"Information Systems Analysis","Memastikan kelengkapan dokumen melalui validasi data sebelum proses pengarsipan.":"Ensured document completeness through data validation prior to archiving.","Kerja Sama Tim":"Teamwork \u0026 Collaboration","Pelatihan Desain Grafis dan Desain Komunikasi Visual":"Graphic Design and Visual Communication Training","Sertifikat Pelatihan Kerja · LPK Mediatama Web":"Vocational Training Certificate \u0026middot; LPK Mediatama Web","Peserta \u0026 Instruktur Pelatihan":"Training Participants \u0026amp; Instructors","Platform website pariwisata dan kebudayaan terpadu Sumatera Barat berbasis Laravel \u0026 MySQL (Proyek Besar Pelatihan Web Programmer) dengan arsitektur MVC, katalog destinasi alam, warisan adat Minang, direktori kuliner, dan desain responsif multi-device.":"Integrated West Sumatra tourism and cultural web platform built with Laravel \u0026amp; MySQL featuring MVC architecture, destination catalog, Minangkabau heritage, culinary directory, and responsive multi-device UI.","Keterampilan Teknis":"Technical Skills","Pengelolaan Basis Data \u0026 Desain":"Database Management \u0026 Design","Mengelola, mengklasifikasikan, memverifikasi, dan mengarsipkan 150+ dokumen administrasi menggunakan Microsoft Excel dan Word untuk mendukung keteraturan data dan dokumen.":"Managed, classified, verified, and archived \u003cstrong\u003e150+ administrative documents\u003c/strong\u003e using Microsoft Excel and Word for structured record-keeping.","Administrasi Data \u0026 Operasional":"Data \u0026 Operational Administration","Disposisi Pimpinan":"Executive Disposition","Audit Internal • Rekonsiliasi Data":"Internal Audit \u0026bull; Data Reconciliation","Mengimplementasikan pemrograman terstruktur untuk menghasilkan kode yang sistematis.":"Implemented structured programming principles to produce clean and systematic code.","Sistem kasir dan manajemen operasional bakery berbasis Laravel \u0026 MySQL (Uji Kompetensi Web Programmer) dengan arsitektur MVC, multi-role auth, dan pelaporan omzet real-time.":"Bakery POS and operations web app powered by Laravel \u0026amp; MySQL (Web Programmer Certification Exam) with MVC architecture, role-based auth, and live sales reporting.","Huawei ICT Academy • Okt 2025":"Huawei ICT Academy \u0026bull; Oct 2025","Laporan Penjualan":"Sales Report","Administrasi Perkantoran":"Office Administration","Tanggung Jawab":"Accountability","S1 Sistem Informasi · UPI YPTK Padang":"B.Sc. Information Systems · UPI YPTK Padang","Dasbor eksekutif konsolidasi 3 pilar administrasi (dokumen, surat, kegiatan) dengan analisis KPI efisiensi dan monitoring risiko.":"Executive dashboard consolidating 3 administrative pillars (documents, mail, events) with KPI efficiency and risk monitoring.","Pelatihan Kerja Web Programmer":"Web Programmer Vocational Training","CV. Mediatama Web Indonesia • Agu – Sep 2026":"CV. Mediatama Web Indonesia \u0026bull; Aug – Sep 2026","ETC Akreditasi Nasional • Mei 2026":"ETC National Accreditation \u0026bull; May 2026","Transformasi Digital":"Digital Transformation","Pengolahan Data \u0026 Penghitungan Suara":"Vote Tallying \u0026amp; Data Processing","Komunikasi (Lisan \u0026 Tulisan)":"Communication (Verbal \u0026 Written)","Desain antarmuka sistem POS bakery berbasis UI/UX (Figma) dengan modul kasir cepat, katalog kue dinamis, analitik omzet real-time, dan manajemen tim multi-role.":"Mobile bakery POS \u0026amp; management UI/UX design (Figma) with fast cashier workflows, dynamic cake catalog, real-time sales analytics, and multi-role access.","Uji Kompetensi BNSP • Laravel":"BNSP Competency Exam \u0026bull; Laravel","Sistem Uji Kualitas \u0026 Rekonsiliasi Data Transaksi":"Data Quality Audit \u0026amp; Transaction Reconciliation System","Diskusi \u0026 Rekayasa Kode Program":"Code Engineering \u0026amp; Team Discussion","Pengolahan Data \u0026 Laporan":"Data Processing \u0026 Reporting","Administrasi Operasional":"Operational Administration","Proyek Unggulan (4–6) : Dashboard Administrasi Bulanan, Rekonsiliasi Data Transaksi \u0026 Laporan Penjualan":"\u003cstrong\u003eFeatured Projects (4–6) :\u003c/strong\u003e \u003cem\u003eMonthly Admin Executive Dashboard, Transaction Reconciliation \u0026amp; Sales Report\u003c/em\u003e","Tab Baru ↗":"New Tab ↗","Pelatihan Junior Web Programmer • Sertifikasi BNSP":"Junior Web Programmer Training \u0026bull; BNSP Certified","Memverifikasi data hasil pemilu sebelum unggah ke sistem guna memastikan kesesuaian data fisik dan digital tanpa diskrepansi.":"Verified election tally records prior to upload to ensure zero discrepancy between physical forms and digital data.","15 Lini Produk · Omzet Rp 219 Juta":"15 Product Lines \u0026middot; Revenue Rp 219M","Apr 2025 - Mei 2025":"Apr 2025 - May 2025","Rekonsiliasi Bank":"Bank Reconciliation","Menyusun dokumentasi kode program untuk memudahkan pemahaman dan pemeliharaan kode.":"Prepared program code documentation to facilitate readability and maintainability.","Evaluasi Disiplin":"Discipline Evaluation","Curriculum Vitae (Administrasi) - Rusi Adristi":"Curriculum Vitae (Administration) - Rusi Adristi","Sertifikat Kompetensi BNSP (Pemrogram Web Pratama)":"BNSP Competency Certificate (Junior Web Programmer)","Memperkuat ketajaman visual dalam perancangan media promosi dan antarmuka digital modern.":"Strengthening visual communication design acumen for modern promotional media and digital interfaces.","Pengembangan Aplikasi Mobile":"Mobile App Development","40 Agenda Surat · Disposisi Pimpinan":"40 Mail Records \u0026middot; Executive Disposition","Mei 2024":"May 2024","Konsolidasi 3 Pilar":"3-Pillar Consolidation","Mengimplementasikan user interface (UI) sesuai dengan kebutuhan dan rancangan antarmuka pengguna.":"Implemented \u003cstrong\u003euser interfaces (UI)\u003c/strong\u003e according to user requirements and interface specifications.","Sistem kasir dan pemesanan F\u0026B berbasis mobile (Flutter \u0026 Firebase) dengan modul katalog menu dinamis, keranjang pesanan interaktif, kalkulasi otomatis, dan struk digital real-time.":"Mobile F\u0026amp;B POS \u0026amp; ordering app (Flutter \u0026amp; Firebase) featuring dynamic menu catalogs, interactive cart, automated totals, and real-time digital receipts.","Grafik Komparasi":"Comparison Charts","30 Berkas Terindeks · Excel \u0026 Google Sheets":"30 Indexed Files \u0026middot; Excel \u0026amp; Google Sheets","Penghargaan Prestasi Perguruan Tinggi (IP 3,57)":"Higher Education Academic Achievement Award (GPA 3.57)","Sistem Rekapitulasi Kehadiran \u0026 Kedisiplinan Karyawan":"Employee Attendance Recapitulation \u0026amp; Discipline System","Melakukan debugging untuk mengidentifikasi, menganalisis, dan memperbaiki kesalahan pada kode program.":"Performed \u003cstrong\u003edebugging\u003c/strong\u003e to identify, analyze, and resolve errors in program code.","Poster Produk – Choco Cookies Rusi Cake":"Product Poster – Choco Cookies Rusi Cake","Ketelitian terhadap Detail":"Attention to Detail","BNSP • LSP Teknologi Digital • Agu 2026":"BNSP \u0026bull; LSP Teknologi Digital \u0026bull; Aug 2026","Membuat 10+ desain visual berupa poster, konten media sosial, presentasi, dan materi promosi digital sebagai implementasi hasil pembelajaran.":"Produced \u003cstrong\u003e10+ visual assets\u003c/strong\u003e including posters, social media graphics, presentations, and digital promotional materials.","Mempelajari dan menerapkan prinsip desain grafis, branding, tipografi, layout, dan teori warna menggunakan Canva melalui pelatihan berbasis proyek nyata.":"Mastered and applied graphic design principles, branding, typography, layout, and color theory using \u003cstrong\u003eCanva\u003c/strong\u003e in project-based training.","Menjaga akurasi pencatatan dan pelaporan suara pemilu secara real-time, transparan, dan akuntabel.":"Ensuring accurate real-time, transparent, and accountable election tally recording and reporting.","Penguasaan Perangkat Lunak":"Software Mastery","Pembelajaran Berkelanjutan":"Continuous Learning","Sistem Manajemen Percetakan \u0026 Penjualan – PT. Grafika Jaya Sumbar (Skripsi)":"Printing \u0026amp; Sales Management System – PT. Grafika Jaya Sumbar (Thesis)","Mendukung penyusunan laporan melalui pengumpulan, pengolahan, dan rekapitulasi data administrasi menggunakan Microsoft Office.":"Supported report preparation by collecting, processing, and recapitulating administrative data via Microsoft Office.","Data Pemilih Terdigitalisasi (1 TPS)":"Digitized Voter Records\u003cbr/\u003e(1 Polling Station)","Pelatihan Kerja Web Programmer – CV. Mediatama Web Indonesia, Padang":"Web Programmer Job Training – CV. Mediatama Web Indonesia, Padang","Pengelolaan Informasi \u0026 Basis Data":"Information \u0026 Database Management","Sistem POS \u0026 Bakery Management Sweet \u0026 Crust – Web Laravel (Sertifikasi)":"Sweet \u0026amp; Crust POS \u0026amp; Bakery Management – Laravel Web App (Certification)","Mengoperasikan aplikasi Sirekap Mobile untuk digitalisasi dan input hasil pemungutan suara dari 250+ pemilih pada 1 TPS secara akurat dan tepat waktu.":"Operated the \u003cstrong\u003eSirekap Mobile\u003c/strong\u003e app to digitize and submit vote tallies for \u003cstrong\u003e250+ voters in 1 polling station\u003c/strong\u003e accurately on schedule.","Operator Sirekap (KPPS)":"Sirekap System Operator (KPPS)","Pengendalian \u0026 Pemeriksaan Dokumen":"Document Control \u0026 Inspection","Sistem Manajemen Apotek \u0026 Inventaris – Apotek Asyifa (Back-Office)":"Pharmacy \u0026amp; Inventory Management System – Apotek Asyifa (Back-Office)","Menulis kode program dengan menerapkan coding guidelines, standar penulisan kode, dan best practices.":"Wrote program code applying \u003cem\u003ecoding guidelines\u003c/em\u003e, coding standards, and \u003cem\u003ebest practices\u003c/em\u003e.","KORPRI Kantor Gubernur Sumbar • Okt 2025":"KORPRI West Sumatra Governor\u0027s Office \u0026bull; Oct 2025","Sertifikat Penyelesaian Vokraf \u0026 Kartu Prakerja":"Vokraf \u0026amp; Kartu Prakerja Completion Certificate","Tata Persuratan • Korespondensi":"Mail Governance \u0026bull; Correspondence","Sertifikasi Desain Grafis Canva bagi UMKM":"Canva Graphic Design for MSMEs Certification","Penyusunan Laporan \u0026 Pelaporan Data":"Report Preparation \u0026 Data Reporting","Laporan Penjualan Elektronik \u0026 Komputer":"Electronics \u0026amp; Computer Sales Performance Report","Administrasi Kasir":"Cashier Administration","Komisi Pemilihan Umum (KPU), Padang":"General Elections Commission (KPU), Padang","Sistem Pengarsipan \u0026 Monitoring Dokumen Perusahaan":"Corporate Document Archiving \u0026amp; Monitoring System","Desain Poster Promosi – Pempek Ikan Tengiri":"Promotional Poster Design – Pempek Ikan Tengiri","Manajemen Prioritas Kerja":"Work Prioritization","Monitoring Risiko":"Risk Monitoring","Proyek Unggulan (1–3) : UI/UX Design, Mobile Programming \u0026 Skripsi Sistem Manajemen Percetakan":"\u003cstrong\u003eFeatured Projects (1–3) :\u003c/strong\u003e \u003cem\u003eUI/UX Design, Mobile Programming \u0026amp; Printing Management System Thesis\u003c/em\u003e","Analisis \u0026 Pengelolaan Data":"Data Analysis \u0026 Management","PDF Dokumen":"PDF Document","← Pilihan Portofolio":"\u0026larr; All Tracks","Desain Grafis":"Graphic Design","Sertifikat Kelulusan Magang Resmi":"Official Internship Completion Certificate","Pemrogram Web Pratama (Junior Web Programmer)":"Junior Web Programmer (Pemrogram Web Pratama)","Laporan penjualan komersial berbasis spreadsheet dengan rekapitulasi 15 produk, metrik omzet Rp 219 Juta, dan grafik komparasi item.":"Spreadsheet commercial sales report tracking 15 product lines with Rp 219 Million revenue metrics and product comparison charts.","Mendukung administrasi, dokumentasi, dan proses rekapitulasi hasil pemilu.":"Assisted administration, documentation, and election tally recapitulation workflows.","Analisis Omzet":"Revenue Analytics","Biro Adm. Pembangunan Setda Sumbar • Mei 2025":"West Sumatra Regional Dev. Admin Bureau \u0026bull; May 2025","Koordinasi Administratif":"Administrative Coordination","Agu 2026 - Sep 2026":"Aug 2026 - Sep 2026","20 Karyawan · Timesheet Harian 31 Hari":"20 Employees \u0026middot; 31-Day Daily Timesheet","Pelatihan Kerja Kartu Prakerja, Padang":"Kartu Prakerja Job Training, Padang","Executive Operations • 3 Pilar":"Executive Operations \u0026bull; 3 Pillars","Akurasi Verifikasi Fisik – Digital (0 Selisih)":"Physical – Digital Accuracy\u003cbr/\u003e(0 Discrepancy)","Sistem informasi manajemen apotek berbasis PHP \u0026 MySQL (Back-Office System) dengan modul inventaris obat, deteksi kedaluwarsa otomatis, log transaksi, dan analitik omzet (Chart.js).":"Web-based pharmacy back-office management system (PHP \u0026amp; MySQL) with inventory control, early expiration alerts, transaction logs, and Chart.js revenue graphs.","Timesheet Harian":"Daily Timesheet","Provinsi Sumatera Barat · Laravel":"West Sumatra Province \u0026middot; Laravel","Desain Logo Brand – home\u0027s walet Ayah":"Brand Logo Design – home\u0027s walet Ayah","Berkolaborasi dalam kegiatan operasional biro, termasuk dokumentasi kegiatan dan pengelolaan data pendukung.":"Collaborated on bureau operational activities, including event documentation and supporting data management.","Sistem kearsipan dan monitoring 30 berkas fisik \u0026 digital berbasis spreadsheet dengan dasbor eksekutif dan pelacakan SLA otomatis.":"Spreadsheet document archiving and tracking system for 30 files featuring an executive dashboard and automated SLA alerts.","Dokumentasi Bersama Pimpinan \u0026 Rekan Magang":"Documentation with Leaders \u0026amp; Interns","Proyek Unggulan (1–3) : Sistem Pengarsipan Dokumen, Rekapitulasi Kehadiran \u0026 Agenda Surat Masuk/Keluar":"\u003cstrong\u003eFeatured Projects (1–3) :\u003c/strong\u003e \u003cem\u003eDocument Archiving System, Attendance Recapitulation \u0026amp; Mail Correspondence Agenda\u003c/em\u003e","Sistem POS \u0026 Bakery Management – Sweet \u0026 Crust (UI/UX Design)":"Bakery POS \u0026amp; Management System – Sweet \u0026amp; Crust (UI/UX Design)","Kantor Setda Prov. Sumatera Barat – Biro Administrasi Pembangunan, Padang":"West Sumatra Provincial Secretariat – Development Admin Bureau, Padang","Keterampilan Non Teknis":"Non-Technical Skills","Analisis Proses Bisnis \u0026 Sistem Informasi":"Business Process \u0026 Information System Analysis","Magang":"Internship","Skripsi S1 • PHP OOP":"Bachelor\u0027s Thesis \u0026bull; PHP OOP","Menghasilkan proyek desain digital berbasis komunikasi visual dan branding guna mendukung komunikasi dan kebutuhan estetika antarmuka sistem.":"Delivered visual communication and branding projects to support user messaging and clean system interface aesthetics.","Deteksi Anomali":"Anomaly Detection","Penyerahan Plakat Kenang-Kenangan":"Commemorative Plaque Handover","Berkoordinasi dalam pengumpulan dan validasi data selama pelaksanaan pemilu bersama tim KPPS.":"Coordinated data collection and validation throughout election execution with the polling committee.","Sistem rekapitulasi presensi dan kedisiplinan 20 karyawan berbasis spreadsheet dengan dasbor KPI 97% dan timesheet harian 31 hari.":"Spreadsheet attendance and discipline analytics system tracking 20 employees with a 97% KPI dashboard and a 31-day timesheet.","Mempelajari dan menerapkan struktur data dalam penyusunan logika serta pengolahan data pada program.":"Studied and applied \u003cstrong\u003edata structures\u003c/strong\u003e in program logic formulation and data processing.","Agenda Korespondensi":"Correspondence Agenda","Dokumentasi \u0026 Pengembangan Sistem Informasi":"IS Documentation \u0026 Development","SOP Kearsipan":"Archival SOP","Pengolahan \u0026 Validasi Data":"Data Processing \u0026 Validation","Vokraf \u0026 Kartu Prakerja • Mei 2024":"Vokraf \u0026amp; Kartu Prakerja \u0026bull; May 2024","Analisis Anggaran":"Budget Analysis","BNSP, Pelatihan Industri, TOEIC/TOEFL, Penghargaan KORPRI, Pemprov Sumbar \u0026 4 Sertifikasi Huawei ICT":"BNSP, Industry Training, TOEFL, KORPRI Honors, West Sumatra Govt \u0026amp; 4 Huawei ICT Certifications","Buku agenda korespondensi digital berbasis spreadsheet dengan dasbor pemantauan disposisi pimpinan dan pelacakan SLA surat.":"Digital correspondence agenda system built on spreadsheets featuring executive disposition monitoring and SLA tracking.","Pemecahan Masalah":"Problem Solving","Dashboard Eksekutif Laporan Administrasi Bulanan":"Monthly Administration Executive Dashboard","Kertas Kerja Audit":"Audit Workpapers","Praktik Laboratorium Komputer":"Computer Laboratory Practice","Manajemen Waktu":"Time Management","Manajemen Dokumen \u0026 Arsip":"Document \u0026 Archive Management","Pengembangan Web":"Web Development","Padang, Sumatera Barat · S1 Sistem Informasi UPI YPTK":"Padang, West Sumatra \u0026middot; B.Sc. Information Systems UPI YPTK","Proyek Unggulan (4–6) : Web Aplikasi Laravel (Ujian Sertifikasi), Back-Office Apotek \u0026 Portal Pariwisata Sumbar":"\u003cstrong\u003eFeatured Projects (4–6) :\u003c/strong\u003e \u003cem\u003eLaravel Web App (Certification Exam), Pharmacy Back-Office \u0026amp; West Sumatra Portal\u003c/em\u003e","Sistem informasi manajemen percetakan berbasis web (PHP OOP \u0026 MySQL) dengan modul kasir POS, kontrol stok otomatis, verifikasi pembayaran, dan analitik penjualan (Chart.js).":"Web-based printing management system (PHP OOP \u0026amp; MySQL) featuring POS cashier module, automated stock control, payment slip verification, and Chart.js sales analytics."};
+
+    function normText(s) {
+      return (s || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function openProjectModal(projectId) {
+      const project = projectsData[projectId];
+      if (!project) return;
+      activeProjectId = projectId;
+
+      const isEn = currentLang === 'en';
+      const projTitle = (isEn && project.titleEn) ? project.titleEn : project.title;
+      document.getElementById('projectModalTitle').textContent = projTitle;
+      document.getElementById('projectModalDesc').innerHTML = (isEn && project.descEn) ? project.descEn : project.desc;
+
+      const tagsContainer = document.getElementById('projectModalTags');
+      tagsContainer.innerHTML = '';
+      project.tags.forEach(function(tag) {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        tagsContainer.appendChild(span);
+      });
+
+      const slidesContainer = document.getElementById('carouselSlides');
+      const dotsContainer = document.getElementById('carouselDots');
+      const thumbsContainer = document.getElementById('carouselThumbs');
+      slidesContainer.innerHTML = '';
+      dotsContainer.innerHTML = '';
+      if (thumbsContainer) thumbsContainer.innerHTML = '';
+      currentSlideIndex = 0;
+      modalSlides = project.images;
+
+      project.images.forEach(function(imgUrl, index) {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        const img = document.createElement('img');
+        img.src = imgUrl;
+        img.alt = projTitle + ' - ' + (index + 1);
+        img.style.cursor = 'zoom-in';
+        img.onclick = function() { openImageModal(imgUrl, modalSlides); };
+        slide.appendChild(img);
+        slidesContainer.appendChild(slide);
+
+        const dot = document.createElement('span');
+        dot.className = index === 0 ? 'dot active' : 'dot';
+        dot.onclick = function() { showSlide(index); };
+        dotsContainer.appendChild(dot);
+
+        if (thumbsContainer) {
+          const thumb = document.createElement('div');
+          thumb.className = index === 0 ? 'carousel-thumb active' : 'carousel-thumb';
+          thumb.onclick = function() { showSlide(index); };
+          const tImg = document.createElement('img');
+          tImg.src = imgUrl;
+          tImg.alt = 'Preview ' + (index + 1);
+          thumb.appendChild(tImg);
+          thumbsContainer.appendChild(thumb);
+        }
+      });
+
+      showSlide(0);
+
+      const featContainer = document.getElementById('projectModalFeaturesLeft');
+      featContainer.innerHTML = '';
+      const feats = (isEn && project.featuresEn) ? project.featuresEn : project.features;
+      if (feats && feats.length > 0) {
+        const heading = document.createElement('h3');
+        heading.textContent = isEn ? 'Key Features:' : 'Fitur Unggulan:';
+        featContainer.appendChild(heading);
+        const ul = document.createElement('ul');
+        feats.forEach(function(f) {
+          const li = document.createElement('li');
+          li.textContent = f;
+          ul.appendChild(li);
+        });
+        featContainer.appendChild(ul);
+      }
+
+      document.getElementById('projectModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      activeProjectId = null;
+      document.getElementById('projectModal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function showSlide(index) {
+      if (modalSlides.length === 0) return;
+      if (index >= modalSlides.length) currentSlideIndex = 0;
+      else if (index < 0) currentSlideIndex = modalSlides.length - 1;
+      else currentSlideIndex = index;
+
+      document.getElementById('carouselSlides').style.transform = 'translateX(-' + (currentSlideIndex * 100) + '%)';
+      document.querySelectorAll('#carouselDots .dot').forEach(function(dot, idx) {
+        dot.classList.toggle('active', idx === currentSlideIndex);
+      });
+      document.querySelectorAll('#carouselThumbs .carousel-thumb').forEach(function(thumb, idx) {
+        thumb.classList.toggle('active', idx === currentSlideIndex);
+        if (idx === currentSlideIndex && thumb.scrollIntoView) {
+          thumb.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      });
+      const counter = document.getElementById('carouselCounter');
+      if (counter) {
+        counter.textContent = (currentSlideIndex + 1) + ' / ' + modalSlides.length;
+      }
+    }
+
+    function moveSlide(dir) {
+      showSlide(currentSlideIndex + dir);
+    }
+
+    function getSlideGalleryImages(imgSrc) {
+      try {
+        const imgs = Array.from(document.querySelectorAll('.slide img'));
+        for (let i = 0; i < imgs.length; i++) {
+          const clickAttr = (imgs[i].closest('[onclick]') || imgs[i]).getAttribute('onclick') || '';
+          if (clickAttr.indexOf(imgSrc) !== -1) {
+            const slideEl = imgs[i].closest('.slide');
+            if (slideEl) {
+              const found = [];
+              slideEl.querySelectorAll('[onclick*="openImageModal"]').forEach(function(node) {
+                const attr = node.getAttribute('onclick') || '';
+                const m = attr.match(/openImageModal\(['"]([^'"]+)['"]\)/);
+                if (m && m[1] && found.indexOf(m[1]) === -1) found.push(m[1]);
+              });
+              if (found.length > 0) return found;
+            }
+          }
+        }
+      } catch (e) {}
+      return [imgSrc];
+    }
+
+    function updateLightboxView() {
+      if (lightboxSlides.length === 0) return;
+      document.getElementById('imgModalContent').src = lightboxSlides[lightboxIndex];
+      const showNav = lightboxSlides.length > 1;
+      const prev = document.getElementById('lightboxPrevBtn');
+      const next = document.getElementById('lightboxNextBtn');
+      const cnt = document.getElementById('lightboxCounter');
+      if (prev) prev.style.display = showNav ? 'flex' : 'none';
+      if (next) next.style.display = showNav ? 'flex' : 'none';
+      if (cnt) {
+        cnt.style.display = showNav ? 'inline-block' : 'none';
+        cnt.textContent = (lightboxIndex + 1) + ' / ' + lightboxSlides.length;
+      }
+    }
+
+    function openImageModal(imgSrc, customList) {
+      const modal = document.getElementById('imageModal');
+      if (Array.isArray(customList) && customList.length > 0) {
+        lightboxSlides = customList.slice();
+      } else if (activeProjectId && modalSlides.length > 0 && modalSlides.indexOf(imgSrc) !== -1) {
+        lightboxSlides = modalSlides.slice();
+      } else {
+        lightboxSlides = getSlideGalleryImages(imgSrc);
+      }
+      const idx = lightboxSlides.indexOf(imgSrc);
+      lightboxIndex = idx >= 0 ? idx : 0;
+      updateLightboxView();
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function moveLightbox(dir) {
+      if (lightboxSlides.length <= 1) return;
+      lightboxIndex += dir;
+      if (lightboxIndex >= lightboxSlides.length) lightboxIndex = 0;
+      else if (lightboxIndex < 0) lightboxIndex = lightboxSlides.length - 1;
+      updateLightboxView();
+      // Keep project modal carousel synced if opened from project modal
+      if (activeProjectId && document.getElementById('projectModal').style.display === 'block') {
+        showSlide(lightboxIndex);
+      }
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').style.display = 'none';
+      document.body.style.overflow = activeProjectId ? 'hidden' : 'auto';
+    }
+
+    function openCVModal(pdfUrl) {
+      const modal = document.getElementById('cvModal');
+      const frame = document.getElementById('cvFrame');
+      const cleanUrl = pdfUrl || 'pdf/CV%20Rusi%20Adristi-IT.pdf';
+      frame.src = cleanUrl + '#view=FitH';
+      document.getElementById('cvDownloadBtn').href = cleanUrl;
+      document.getElementById('cvOpenNewTabBtn').href = cleanUrl;
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCVModal() {
+      document.getElementById('cvModal').style.display = 'none';
+      document.getElementById('cvFrame').src = '';
+      document.body.style.overflow = 'auto';
+    }
+
+    const TRANSLATABLE_SEL = '[data-i18n], .nav-btn-portal, #cover .cover-title, #home .ref-header-title, #home .home-bio-text, #home .btn-deck-primary, #home .btn-deck-secondary, #home .ipk-metric small, #skills .ref-col-title, #skills .ref-bullet-list li, #skills .tool-cat-label, #skills .skills-portrait-pill span, .org-head-text h2, .org-head-text p, .exp-date-pill, .evidence-cap, .magang-photo-card .cap, .kpu-photo-box .cap, .design-artboard .cap, .info-panel p, .info-panel li, .kpu-kpi span, .skripsi-banner div, .skripsi-badge, .web-card-date, .web-card h3, .web-card .client, .web-card-desc, .web-card .pill, .project-hint-badge, #projects .ref-header-title, #projects-2 .ref-header-title, #certificates .ref-header-title, .cert-thumb-title, .cert-thumb-sub, .btn-cert-pdf, .cert-side-summary strong, .cert-side-summary span, .closing-h2, .closing-desc, .closing-sign small, .closing-sign a, .cv-modal-title, #cvDownloadBtn, #cvOpenNewTabBtn';
+
+    function cacheOriginalTexts() {
+      document.querySelectorAll(TRANSLATABLE_SEL).forEach(function(el) {
+        if (!el.dataset.idHtml) el.dataset.idHtml = el.innerHTML;
+        if (!el.dataset.idNorm) el.dataset.idNorm = normText(el.textContent);
+      });
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'en') lang = 'id';
+      currentLang = lang;
+      try { localStorage.setItem('site_lang', lang); } catch (e) {}
+      const btnId = document.getElementById('btn-id');
+      const btnEn = document.getElementById('btn-en');
+      if (btnId) btnId.classList.toggle('active', lang === 'id');
+      if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+
+      cacheOriginalTexts();
+      const mapEn = {
+        nav_home: 'Home',
+        nav_skills: 'Skills',
+        nav_exp: 'Experience',
+        nav_proj: 'Projects',
+        nav_cert: 'Certificates',
+        btn_print: 'Save / Print PDF',
+        soft_title: 'Non-Technical Skills',
+        hard_title: 'Technical Skills',
+        tools_title: 'Software Mastery'
+      };
+
+      if (lang === 'id') {
+        document.querySelectorAll('[data-id-html]').forEach(function(el) {
+          el.innerHTML = el.dataset.idHtml;
+        });
+      } else {
+        document.querySelectorAll('[data-id-html]').forEach(function(el) {
+          const norm = el.dataset.idNorm;
+          if (norm && PHRASE_EN[norm]) {
+            el.innerHTML = PHRASE_EN[norm];
+          }
+        });
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n');
+          if (mapEn[key]) el.textContent = mapEn[key];
+        });
+        const backBtn = document.querySelector('.nav-btn-portal');
+        if (backBtn) backBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> All Tracks';
+        const coverTitle = document.querySelector('#cover .cover-title');
+        if (coverTitle) coverTitle.textContent = 'Portfolio';
+        const heroHeading = document.querySelector('#home .ref-header-title');
+        if (heroHeading) heroHeading.textContent = 'Hello! I am Rusi Adristi';
+        const bioBox = document.querySelector('#home .home-bio-text');
+        if (bioBox) bioBox.innerHTML = "\u003cp\u003eFresh Graduate in Information Systems specializing in \u003cstrong\u003eWeb Development\u003c/strong\u003e, \u003cstrong\u003eIT Business Analysis\u003c/strong\u003e, \u003cstrong\u003eSystem Analysis\u003c/strong\u003e, and \u003cstrong\u003eUI/UX Design\u003c/strong\u003e. Proficient in various programming languages, frameworks, databases, and web and mobile development tools, including \u003cstrong\u003ePHP, JavaScript, Python, Dart, HTML, CSS, Laravel, Next.js, React Native, Flutter, Bootstrap, MySQL, and Firebase\u003c/strong\u003e.\u003c/p\u003e\u003cp\u003ePossesses a solid understanding of \u003cstrong\u003eBPMN/UML\u003c/strong\u003e, database design, CRUD, REST API, data visualization, version control, and web- and mobile-based system development. Experienced in Web Programmer vocational training at \u003cstrong\u003eCV Mediatama Web Indonesia\u003c/strong\u003e, encompassing UI implementation, structured programming, development environment configuration, code documentation, and debugging.\u003c/p\u003e\u003cp\u003eSupported by practical experience in administrative governance at the \u003cstrong\u003eRegional Development Administration Bureau of West Sumatra Provincial Government\u003c/strong\u003e, digital data processing via \u003cstrong\u003eSirekap KPU\u003c/strong\u003e, and Visual Communication Design training through the \u003cstrong\u003eKartu Prakerja Program\u003c/strong\u003e as complementary competencies in UI design and digital solution development.\u003c/p\u003e";
+        const btnCv = document.querySelector('#home .btn-deck-primary');
+        if (btnCv) btnCv.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> View CV';
+        const btnProj = document.querySelector('#home .btn-deck-secondary');
+        if (btnProj) btnProj.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Explore Projects';
+        const ipkSmall = document.querySelector('#home .ipk-metric small');
+        if (ipkSmall) ipkSmall.innerHTML = 'Cumulative<br/>Grade<br/>Point';
+        const p1 = document.querySelector('#projects .ref-header-title');
+        if (p1) p1.textContent = 'Featured Projects (1–3)';
+        const p2 = document.querySelector('#projects-2 .ref-header-title');
+        if (p2) p2.textContent = 'Featured Projects (4–6)';
+        const certTitle = document.querySelector('#certificates .ref-header-title');
+        if (certTitle) certTitle.textContent = 'Certificates & Honors';
+        const certSumT = document.querySelector('#certificates .cert-side-summary strong');
+        if (certSumT) certSumT.textContent = '10+ Certifications & Honors';
+        const closingH2 = document.querySelector('.closing-h2');
+        if (closingH2) closingH2.innerHTML = "Let's Connect &amp;<br/>Collaborate";
+        const closingDesc = document.querySelector('.closing-desc');
+        if (closingDesc) closingDesc.textContent = "Connecting business process requirements with modern digital engineering solutions.";
+        document.querySelectorAll('.skripsi-badge').forEach(function(b) { b.textContent = 'Click Card for Details & Gallery'; });
+        document.querySelectorAll('.project-hint-badge').forEach(function(b) { b.textContent = 'Open Details ↗'; });
+      }
+
+      if (activeProjectId && document.getElementById('projectModal').style.display === 'block') {
+        openProjectModal(activeProjectId);
+      }
+    }
+
+    (function initLanguage() {
+      cacheOriginalTexts();
+      try {
+        const saved = localStorage.getItem('site_lang');
+        if (saved === 'en' || saved === 'id') setLanguage(saved);
+      } catch (e) {}
+    })();
+
+    window.addEventListener('click', function(e) {
+      if (e.target === document.getElementById('cvModal')) closeCVModal();
+      if (e.target === document.getElementById('projectModal')) closeProjectModal();
+      if (e.target === document.getElementById('imageModal')) closeImageModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (document.getElementById('imageModal').style.display === 'flex') closeImageModal();
+        else { closeCVModal(); closeProjectModal(); }
+      } else if (document.getElementById('imageModal').style.display === 'flex') {
+        if (e.key === 'ArrowLeft') moveLightbox(-1);
+        if (e.key === 'ArrowRight') moveLightbox(1);
+      } else if (document.getElementById('projectModal').style.display === 'block') {
+        if (e.key === 'ArrowLeft') moveSlide(-1);
+        if (e.key === 'ArrowRight') moveSlide(1);
+      }
+    });
+  </script>
+</body>
+</html>
