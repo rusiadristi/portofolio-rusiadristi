@@ -194,9 +194,9 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 12% 16%, rgba(255,255,255,0.85) 0%, transparent 44%),
-        radial-gradient(circle at 86% 84%, rgba(223,213,195,0.42) 0%, transparent 48%),
-        linear-gradient(125deg, rgba(255,255,255,0.5) 0%, transparent 34%, rgba(214,205,188,0.22) 58%, transparent 82%);
+        radial-gradient(circle at 12% 16%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 44%),
+        radial-gradient(circle at 86% 84%, rgba(223,213,195,0.42) 0%, rgba(223,213,195,0) 48%),
+        linear-gradient(125deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 34%, rgba(214,205,188,0.22) 58%, rgba(214,205,188,0) 82%);
       z-index: 0;
     }
 
@@ -638,7 +638,6 @@
       height: 80px;
       object-fit: contain;
       flex-shrink: 0;
-      mix-blend-mode: multiply;
     }
 
     /* ================= SLIDE 02: SKILLS & TOOLS (MATCHING REF) ================= */
@@ -2103,7 +2102,7 @@
       }
 
       html, body {
-        width: 1280px !important;
+        width: 100% !important;
         height: auto !important;
         background: #fff !important;
         margin: 0 !important;
@@ -2111,12 +2110,18 @@
         overflow: visible !important;
       }
 
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        backdrop-filter: none !important;
+      }
+
       .viewer-bar, .modal {
         display: none !important;
       }
 
       .slides-wrapper {
-        width: 1280px !important;
+        width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
         gap: 0 !important;
@@ -2124,9 +2129,9 @@
       }
 
       .slide-scale-slot {
-        width: 1280px !important;
-        height: 720px !important;
-        margin: 0 !important;
+        width: min(100vw, calc(100vh * 16 / 9), 1280px) !important;
+        height: min(calc(100vw * 9 / 16), 100vh, 720px) !important;
+        margin: 0 auto !important;
         padding: 0 !important;
         overflow: hidden !important;
         page-break-after: always !important;
@@ -2142,6 +2147,9 @@
 
       .slide {
         transform: none !important;
+        transform: scale(clamp(0.2, calc(100vw / 1280px), 1)) !important;
+        transform: scale(clamp(0.2, min(calc(100vw / 1280px), calc(100vh / 720px)), 1)) !important;
+        transform-origin: top left !important;
         width: 1280px !important;
         height: 720px !important;
         margin: 0 !important;
@@ -2150,6 +2158,32 @@
         overflow: hidden !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+      }
+
+      .slide-paper {
+        background-color: #faf8f3 !important;
+        background-image: none !important;
+      }
+
+      .slide-paper::before,
+      .slide-paper::after,
+      .closing-pattern {
+        display: none !important;
+        content: none !important;
+        background: none !important;
+      }
+
+      .slide-closing {
+        background: #0b3366 !important;
+        background-image: linear-gradient(135deg, #0b3366 0%, #175093 58%, #2167b8 100%) !important;
+      }
+
+      .cover-campus-bg,
+      .cover-emblem-circle img,
+      .cover-portrait-wrap img,
+      .ipk-uni-logo {
+        filter: none !important;
+        mix-blend-mode: normal !important;
       }
     }
   </style>
@@ -3903,9 +3937,9 @@
       window.addEventListener('beforeprint', function() {
         wrapper.querySelectorAll(':scope > .slide-scale-slot').forEach(function(slot) {
           const slide = slot.firstElementChild;
-          slot.style.width = BASE_W + 'px';
-          slot.style.height = BASE_H + 'px';
-          if (slide) slide.style.transform = 'none';
+          slot.style.width = '';
+          slot.style.height = '';
+          if (slide) slide.style.transform = '';
         });
       });
       window.addEventListener('afterprint', fitSlides);

@@ -552,13 +552,19 @@
       }
 
       html, body {
-        width: 1280px !important;
-        height: 720px !important;
+        width: 100% !important;
+        height: auto !important;
         min-height: 0 !important;
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
-        overflow: hidden !important;
+        overflow: visible !important;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        backdrop-filter: none !important;
       }
 
       .viewer-bar {
@@ -566,6 +572,7 @@
       }
 
       .slides-wrapper {
+        width: 100% !important;
         min-height: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -573,9 +580,9 @@
       }
 
       .slide-scale-slot {
-        width: 1280px !important;
-        height: 720px !important;
-        margin: 0 !important;
+        width: min(100vw, calc(100vh * 16 / 9), 1280px) !important;
+        height: min(calc(100vw * 9 / 16), 100vh, 720px) !important;
+        margin: 0 auto !important;
         padding: 0 !important;
         overflow: hidden !important;
         page-break-after: auto !important;
@@ -584,11 +591,29 @@
 
       .slide {
         transform: none !important;
+        transform: scale(clamp(0.2, calc(100vw / 1280px), 1)) !important;
+        transform: scale(clamp(0.2, min(calc(100vw / 1280px), calc(100vh / 720px)), 1)) !important;
+        transform-origin: top left !important;
         width: 1280px !important;
         height: 720px !important;
+        background-color: #faf8f3 !important;
+        background-image: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         overflow: hidden !important;
+      }
+
+      .slide::before {
+        display: none !important;
+        content: none !important;
+        background: none !important;
+      }
+
+      .gradient-text {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        -webkit-text-fill-color: var(--blue-brand) !important;
+        color: var(--blue-brand) !important;
       }
     }
   </style>
@@ -845,9 +870,9 @@
         setTimeout(fitSlide, 120);
       });
       window.addEventListener('beforeprint', function() {
-        slot.style.width = BASE_W + 'px';
-        slot.style.height = BASE_H + 'px';
-        slide.style.transform = 'none';
+        slot.style.width = '';
+        slot.style.height = '';
+        slide.style.transform = '';
       });
       window.addEventListener('afterprint', fitSlide);
     })();
