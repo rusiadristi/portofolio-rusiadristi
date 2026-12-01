@@ -2211,10 +2211,10 @@
         <button id="btn-id" class="lang-btn active" onclick="setLanguage('id')">ID</button>
         <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
       </div>
-      <button class="btn-print" onclick="window.print()">
+      <a id="btn-download-pdf" class="btn-print" href="pdf/Portofolio-IT-Rusi-Adristi-ID.pdf" download="Portofolio-IT-Rusi-Adristi-ID.pdf" style="text-decoration:none;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-i18n="btn_print">Simpan / Print PDF</span>
-      </button>
+        <span data-i18n="btn_print">Download PDF</span>
+      </a>
     </div>
   </header>
 
@@ -3904,7 +3904,7 @@
         nav_exp: 'Experience',
         nav_proj: 'Projects',
         nav_cert: 'Certificates',
-        btn_print: 'Save / Print PDF',
+        btn_print: 'Download PDF',
         soft_title: 'Non-Technical Skills',
         hard_title: 'Technical Skills',
         tools_title: 'Software Mastery'
@@ -3955,6 +3955,13 @@
         document.querySelectorAll('.project-hint-badge').forEach(function(b) { b.textContent = 'Open Details ↗'; });
       }
 
+      const dlBtn = document.getElementById('btn-download-pdf');
+      if (dlBtn) {
+        const pdfFile = lang === 'en' ? 'Portofolio-IT-Rusi-Adristi-EN.pdf' : 'Portofolio-IT-Rusi-Adristi-ID.pdf';
+        dlBtn.setAttribute('href', 'pdf/' + pdfFile);
+        dlBtn.setAttribute('download', pdfFile);
+      }
+
       if (activeProjectId && document.getElementById('projectModal').style.display === 'block') {
         openProjectModal(activeProjectId);
       }
@@ -3963,7 +3970,9 @@
     (function initLanguage() {
       cacheOriginalTexts();
       try {
-        const saved = localStorage.getItem('site_lang');
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        const saved = (qLang === 'en' || qLang === 'id') ? qLang : localStorage.getItem('site_lang');
         if (saved === 'en' || saved === 'id') setLanguage(saved);
       } catch (e) {}
     })();
